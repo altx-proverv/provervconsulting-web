@@ -335,7 +335,7 @@ export const costRanges = [
 export const founder = {
   name: "Hemal Dua",
   title: "Founder & CEO",
-  photo: "hemal-dua.jpg",
+  photo: "hemal-dua-2026-12.jpg",
   initials: "HD",
 };
 
