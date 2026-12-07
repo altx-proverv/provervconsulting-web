@@ -5,7 +5,8 @@ const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const RESEND = process.env.RESEND_API_KEY;
 export const FROM = process.env.LEAD_FROM_EMAIL || "ProVerv Consulting <hello@send.proverv.com>";
 export const REPLY_TO = "support@proverv.com";
-export const NOTIFY = process.env.LEAD_NOTIFY_EMAIL || "support@proverv.com";
+// Everyone who receives the "New discovery lead" alert.
+export const NOTIFY = ["support@proverv.com", "sreeyoga@proverv.com"];
 
 export const hasDb = Boolean(SB_URL && SB_KEY);
 
@@ -52,7 +53,7 @@ export async function db(path: string, init: RequestInit & { prefer?: string } =
   return text ? JSON.parse(text) : null;
 }
 
-export async function sendEmail(msg: { to: string; subject: string; text: string; replyTo?: string }) {
+export async function sendEmail(msg: { to: string | string[]; subject: string; text: string; replyTo?: string }) {
   if (!RESEND) {
     console.warn("[email skipped: RESEND_API_KEY not set]", msg.subject);
     return;
@@ -60,7 +61,7 @@ export async function sendEmail(msg: { to: string; subject: string; text: string
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [msg.to], subject: msg.subject, text: msg.text, reply_to: msg.replyTo || REPLY_TO }),
+    body: JSON.stringify({ from: FROM, to: Array.isArray(msg.to) ? msg.to : [msg.to], subject: msg.subject, text: msg.text, reply_to: msg.replyTo || REPLY_TO }),
   });
   if (!res.ok) console.error("Resend error", res.status, await res.text());
 }
