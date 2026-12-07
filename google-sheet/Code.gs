@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * ProVerv Consulting: receives website leads and writes them to the "Leads" tab.
  *
