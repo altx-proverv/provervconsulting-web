@@ -1,69 +1,284 @@
-import Image from "next/image";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Method from "@/components/Method";
+import Services from "@/components/Services";
+import BookCall from "@/components/BookCall";
+import {
+  aiDoes,
+  auditOutline,
+  drivers,
+  faqs,
+  fitNo,
+  fitYes,
+  peopleDo,
+  problems,
+  reasons,
+  site,
+} from "@/content/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      name: site.name,
+      legalName: site.entity,
+      url: site.url,
+      email: site.email,
+      description: site.description,
+      areaServed: { "@type": "Country", name: "United States" },
+      serviceType: "Business operations consulting",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Header />
+      <main id="main">
+        {/* Hero */}
+        <section id="top" className="hero">
+          <div className="wrap">
+            <div className="hero-grid">
+              <div>
+                <h1 className="display reveal">Your business operations could cost less.</h1>
+                <div className="hero-rule" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="lede reveal reveal-2">
+                  AI-powered business operations consulting for US B2B service companies. We audit how the work actually gets done,
+                  find where cost and effort leak out, and design a leaner way to run it.
+                </p>
+                <div className="hero-actions reveal reveal-3">
+                  <a href="#book" className="btn">Book a free discovery call</a>
+                  <a href="#method" className="link">See how we work</a>
+                </div>
+              </div>
+            </div>
+            <div className="hero-fit">
+              <p className="small">Who it&apos;s for</p>
+              <p className="body">
+                US-registered startups and small to mid-sized companies that sell services to other businesses, and whose costs have
+                grown faster than their clarity.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Problem */}
+        <section className="section" aria-labelledby="problem-h">
+          <div className="wrap split">
+            <div>
+              <h2 id="problem-h" className="h2">Growth adds cost faster than it adds clarity.</h2>
+              <p className="body" style={{ marginTop: 24 }}>
+                Service businesses rarely overspend in one obvious place. Cost builds up in the gaps between people, tools and teams,
+                and it hides inside work that looks normal. Sound familiar?
+              </p>
+            </div>
+            <ul className="rule-list symptoms">
+              {problems.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Where costs hide */}
+        <section className="section" aria-labelledby="drivers-h">
+          <div className="wrap">
+            <div className="split" style={{ marginBottom: 48 }}>
+              <h2 id="drivers-h" className="h2">Where operating cost hides.</h2>
+              <p className="lede" style={{ alignSelf: "end" }}>
+                In every review we look for the same six sources of waste. Most functions have at least three.
+              </p>
+            </div>
+            <div className="drivers">
+              {drivers.map((d) => (
+                <div key={d.name}>
+                  <h3 className="h3">{d.name}</h3>
+                  <p className="body">{d.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="note small">
+              What you save depends on the function, where it starts, the scope we agree and how much of the plan you put into
+              practice. We only put a number on an opportunity when your own data supports it.
+            </p>
+          </div>
+        </section>
+
+        {/* Method */}
+        <section id="method" className="section" aria-labelledby="method-h">
+          <div className="wrap">
+            <div className="split">
+              <h2 id="method-h" className="h2">Four stages. You decide how far to go.</h2>
+              <p className="lede" style={{ alignSelf: "end" }}>
+                Every engagement starts with an Audit of one function. Each stage ends with a written deliverable, and you choose
+                whether to continue.
+              </p>
+            </div>
+            <Method />
+            <p className="small" style={{ marginTop: 40, maxWidth: "70ch" }}>
+              We audit, diagnose, design and advise. Your team keeps running the business: we don&apos;t take over day-to-day operations.
+            </p>
+          </div>
+        </section>
+
+        {/* Services */}
+        <section id="services" className="section" aria-labelledby="services-h">
+          <div className="wrap">
+            <div className="split" style={{ marginBottom: 56 }}>
+              <h2 id="services-h" className="h2">Ten functions we review.</h2>
+              <p className="lede" style={{ alignSelf: "end" }}>
+                We aren&apos;t tied to one department. Start with the function that costs you most, and we apply the same four stages to it.
+              </p>
+            </div>
+            <Services />
+          </div>
+        </section>
+
+        {/* Human + AI */}
+        <section className="section" aria-labelledby="ai-h">
+          <div className="wrap">
+            <div className="split">
+              <h2 id="ai-h" className="h2">Process first. AI where it earns its place.</h2>
+              <p className="lede" style={{ alignSelf: "end" }}>
+                AI makes the analysis faster and wider. People who have run operations decide what it means. And we fix a process
+                before we automate it, because automating a broken process only makes it fail faster.
+              </p>
+            </div>
+            <div className="pair">
+              <div className="pane">
+                <h3 className="h3">What AI does</h3>
+                <ul>
+                  {aiDoes.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="pane is-human">
+                <h3 className="h3">What we do</h3>
+                <ul>
+                  {peopleDo.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Fit */}
+        <section id="fit" className="section" aria-labelledby="fit-h">
+          <div className="wrap split">
+            <div>
+              <h2 id="fit-h" className="h2">Built for US service businesses.</h2>
+              <p className="body" style={{ marginTop: 24 }}>
+                We work in one market and one kind of business so we can go deep. If you&apos;re not sure you fit, ask on the call.
+              </p>
+            </div>
+            <div className="fit">
+              <div>
+                <h3 className="h3">We work with</h3>
+                <ul className="rule-list">
+                  {fitYes.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="no">
+                <h3 className="h3">Not a fit</h3>
+                <ul className="rule-list">
+                  {fitNo.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Why */}
+        <section className="section" aria-labelledby="why-h">
+          <div className="wrap split">
+            <div>
+              <h2 id="why-h" className="h2">Why ProVerv.</h2>
+              <div className="pane" style={{ marginTop: 40 }}>
+                <h3 className="h3">What an Audit report contains</h3>
+                <ol className="report-outline">
+                  {auditOutline.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <div className="reasons" style={{ alignSelf: "start" }}>
+              {reasons.map((r) => (
+                <div key={r.name}>
+                  <h3 className="h3">{r.name}</h3>
+                  <p>{r.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Founder */}
+        <section className="section" aria-labelledby="founder-h">
+          <div className="wrap founder">
+            <div className="portrait" aria-hidden="true">HD</div>
+            <div>
+              <p className="quote">
+                &ldquo;Most operating cost isn&apos;t spent on purpose. It accumulates. Our job is to make it visible, then make it smaller.&rdquo;
+              </p>
+              <h2 id="founder-h" className="h3" style={{ marginTop: 32 }}>Hemal Dua, Founder</h2>
+              <p className="body" style={{ marginTop: 8 }}>
+                Hemal has spent about two decades running and improving operations at global technology companies, across vendor
+                strategy, commercial programs and service operations. He founded ProVerv to bring that operating discipline to growing
+                service businesses, at a scope and price that fits them.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="section" aria-labelledby="faq-h">
+          <div className="wrap split">
+            <h2 id="faq-h" className="h2">Questions, answered.</h2>
+            <div className="faq">
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <div>{f.a}</div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Book */}
+        <section id="book" className="section book" aria-labelledby="book-h">
+          <div className="wrap">
+            <h2 id="book-h" className="h2">Let&apos;s find out where your business is spending more than it should.</h2>
+            <p className="lede" style={{ marginTop: 24 }}>
+              A free 30-minute call. Tell us about one function or workflow, and we&apos;ll tell you honestly whether an Audit would pay
+              off. Takes about a minute to book.
+            </p>
+            <BookCall />
+          </div>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
