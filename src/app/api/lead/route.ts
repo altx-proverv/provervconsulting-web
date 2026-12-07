@@ -1,31 +1,52 @@
 import { NextResponse } from "next/server";
-import { db, hasDb, NOTIFY, prepEmail, rateLimited, sendEmail, verifyTurnstile } from "@/lib/server";
+import {
+  db,
+  hasDb,
+  NOTIFY,
+  prepEmail,
+  rateLimited,
+  sendEmail,
+  verifyTurnstile,
+} from "@/lib/server";
 
-const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const str = (v: unknown, max = 300) =>
+  typeof v === "string" ? v.trim().slice(0, max) : "";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
   if (rateLimited(ip || "unknown")) {
-    return NextResponse.json({ error: "Too many attempts. Please wait a few minutes." }, { status: 429 });
+    return NextResponse.json(
+      { error: "Too many attempts. Please wait a few minutes." },
+      { status: 429 },
+    );
   }
 
   let body: Record<string, unknown>;
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "We couldn't read your details." }, { status: 400 });
+    return NextResponse.json(
+      { error: "We couldn't read your details." },
+      { status: 400 },
+    );
   }
 
   // Never accept a lead we can't store or forward.
   if (!hasDb && !process.env.RESEND_API_KEY) {
-    return NextResponse.json({ error: "Booking isn't switched on yet." }, { status: 503 });
+    return NextResponse.json(
+      { error: "Booking isn't switched on yet." },
+      { status: 503 },
+    );
   }
 
   // Honeypot: pretend success for bots.
   if (str(body.hp)) return NextResponse.json({ ok: true, id: null });
 
   if (!(await verifyTurnstile(str(body.turnstile, 2048) || undefined, ip))) {
-    return NextResponse.json({ error: "We couldn't verify the form." }, { status: 400 });
+    return NextResponse.json(
+      { error: "We couldn't verify the form." },
+      { status: 400 },
+    );
   }
 
   const lead = {
@@ -36,18 +57,33 @@ export async function POST(req: Request) {
     business_function: str(body.fn, 80),
     challenge: str(body.challenge, 300),
     monthly_cost_range: str(body.cost, 40) || null,
-    fit_confirmed: body.fit === true,
+    company_location: str(body.location, 60) || "Not given",
+    fit_confirmed: true,
     source_section: str(body.source, 40) || "direct",
     utm_source: str((body.utm as Record<string, unknown>)?.source, 100) || null,
     utm_medium: str((body.utm as Record<string, unknown>)?.medium, 100) || null,
-    utm_campaign: str((body.utm as Record<string, unknown>)?.campaign, 100) || null,
+    utm_campaign:
+      str((body.utm as Record<string, unknown>)?.campaign, 100) || null,
   };
 
-  if (!lead.full_name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) || !lead.company || !lead.website || !lead.business_function || !lead.challenge) {
-    return NextResponse.json({ error: "Some required details are missing." }, { status: 400 });
+  if (
+    !lead.full_name ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) ||
+    !lead.company ||
+    !lead.website ||
+    !lead.business_function ||
+    !lead.challenge
+  ) {
+    return NextResponse.json(
+      { error: "Some required details are missing." },
+      { status: 400 },
+    );
   }
 
-  const freeMail = /@(gmail|yahoo|hotmail|outlook|aol|icloud|proton|protonmail|live|msn)\./i.test(lead.email);
+  const freeMail =
+    /@(gmail|yahoo|hotmail|outlook|aol|icloud|proton|protonmail|live|msn)\./i.test(
+      lead.email,
+    );
   let id: string | null = null;
 
   if (hasDb) {
@@ -60,7 +96,10 @@ export async function POST(req: Request) {
       id = rows?.[0]?.id ?? null;
     } catch (e) {
       console.error(e);
-      return NextResponse.json({ error: "We couldn't save your details." }, { status: 500 });
+      return NextResponse.json(
+        { error: "We couldn't save your details." },
+        { status: 500 },
+      );
     }
   } else {
     console.warn("[lead not stored: database not configured]", lead.email);
@@ -71,7 +110,7 @@ export async function POST(req: Request) {
     sendEmail({
       to: NOTIFY,
       replyTo: lead.email,
-      subject: `${lead.fit_confirmed ? "New discovery lead" : "Lead outside ICP"}: ${lead.company} (${lead.business_function})`,
+      subject: `${lead.company_location === "United States" ? "New discovery lead" : "New international lead"}: ${lead.company} (${lead.business_function})`,
       text: [
         `Name: ${lead.full_name}`,
         `Email: ${lead.email}${freeMail ? " (personal domain)" : ""}`,
@@ -80,17 +119,15 @@ export async function POST(req: Request) {
         `Function: ${lead.business_function}`,
         `Challenge: ${lead.challenge}`,
         `Monthly cost: ${lead.monthly_cost_range || "not given"}`,
-        `Confirmed US B2B services: ${lead.fit_confirmed ? "yes" : "no"}`,
+        `Based in: ${lead.company_location}`,
         `Came from: ${lead.source_section}${lead.utm_source ? `, utm ${lead.utm_source}/${lead.utm_medium}/${lead.utm_campaign}` : ""}`,
       ].join("\n"),
     }),
-    lead.fit_confirmed
-      ? sendEmail({
-          to: lead.email,
-          subject: "Your discovery call with ProVerv Consulting",
-          text: prepEmail(first, Boolean(process.env.NEXT_PUBLIC_CALENDLY_URL)),
-        })
-      : Promise.resolve(),
+    sendEmail({
+      to: lead.email,
+      subject: "Your discovery call with ProVerv Consulting",
+      text: prepEmail(first, Boolean(process.env.NEXT_PUBLIC_CALENDLY_URL)),
+    }),
   ]);
 
   return NextResponse.json({ ok: true, id });

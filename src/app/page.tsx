@@ -71,8 +71,8 @@ export default function Home() {
             <div className="hero-fit">
               <p className="small">Who it&apos;s for</p>
               <p className="body">
-                US-registered startups and small to mid-sized companies that sell services to other businesses, and whose costs have
-                grown faster than their clarity.
+                Startups and small to mid-sized companies that sell services to other businesses, and whose costs have grown faster
+                than their clarity. We focus on the United States and welcome companies from anywhere.
               </p>
             </div>
           </div>
@@ -185,9 +185,9 @@ export default function Home() {
         <section id="fit" className="section" aria-labelledby="fit-h">
           <div className="wrap split">
             <div>
-              <h2 id="fit-h" className="h2">Built for US service businesses.</h2>
+              <h2 id="fit-h" className="h2">Built for service businesses.</h2>
               <p className="body" style={{ marginTop: 24 }}>
-                We work in one market and one kind of business so we can go deep. If you&apos;re not sure you fit, ask on the call.
+                Our focus is the United States, and we work with service companies from other countries too. If you&apos;re not sure you fit, ask on the call.
               </p>
             </div>
             <div className="fit">

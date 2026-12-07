@@ -13,10 +13,10 @@ type Lead = {
   fn: string;
   challenge: string;
   cost: string;
-  fit: boolean;
+  location: string;
 };
 
-const empty: Lead = { name: "", email: "", company: "", website: "", fn: "", challenge: "", cost: "", fit: false };
+const empty: Lead = { name: "", email: "", company: "", website: "", fn: "", challenge: "", cost: "", location: "" };
 const CALENDLY = process.env.NEXT_PUBLIC_CALENDLY_URL || "";
 
 function validate(l: Lead) {
@@ -27,6 +27,7 @@ function validate(l: Lead) {
   if (!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+.*$/i.test(l.website.trim())) e.website = "Enter your company's website, like acme.com.";
   if (!l.fn) e.fn = "Choose the function you'd like to improve.";
   if (!l.challenge.trim()) e.challenge = "Describe the main challenge in a few words.";
+  if (!l.location) e.location = "Choose where your company is based.";
   return e;
 }
 
@@ -34,7 +35,7 @@ export default function BookCall() {
   const router = useRouter();
   const [lead, setLead] = useState<Lead>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Lead, string>>>({});
-  const [step, setStep] = useState<"form" | "calendar" | "noCalendar" | "notFit">("form");
+  const [step, setStep] = useState<"form" | "calendar" | "noCalendar">("form");
   const [sending, setSending] = useState(false);
   const [serverError, setServerError] = useState("");
   const [leadId, setLeadId] = useState<string | null>(null);
@@ -105,7 +106,7 @@ export default function BookCall() {
       if (!res.ok) throw new Error(data.error || "We couldn't send your details.");
       setLeadId(data.id || null);
       track("form_submit");
-      setStep(!lead.fit ? "notFit" : CALENDLY ? "calendar" : "noCalendar");
+      setStep(CALENDLY ? "calendar" : "noCalendar");
       card.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       setServerError(
@@ -194,11 +195,14 @@ export default function BookCall() {
               <input {...field("challenge")} maxLength={300} placeholder="For example: invoices go out late and collections take 60+ days" value={lead.challenge} onChange={(e) => set("challenge", e.target.value)} />
               {err("challenge")}
             </div>
-            <div className="full">
-              <label className="check">
-                <input type="checkbox" checked={lead.fit} onChange={(e) => set("fit", e.target.checked)} />
-                <span>We're a US-registered company that sells services to other businesses.</span>
-              </label>
+            <div className="field full">
+              <label htmlFor="f-location">Where is your company based?</label>
+              <select {...field("location")} value={lead.location} onChange={(e) => set("location", e.target.value)}>
+                <option value="">Choose one</option>
+                <option value="United States">United States</option>
+                <option value="Outside the United States">Outside the United States</option>
+              </select>
+              {err("location")}
             </div>
           </div>
           <div className="hp" aria-hidden="true">
@@ -236,15 +240,6 @@ export default function BookCall() {
         </div>
       )}
 
-      {step === "notFit" && (
-        <div className="status" role="status">
-          <p className="h3">Thanks for your interest, {lead.name.split(" ")[0]}.</p>
-          <p className="body" style={{ marginTop: 8 }}>
-            ProVerv works only with US-registered companies that sell services to other businesses, so we're probably not the right fit
-            right now. If we've misread your business, email us at <a href={`mailto:${site.email}`}>{site.email}</a> and we'll take a look.
-          </p>
-        </div>
-      )}
     </div>
   );
 }

@@ -246,7 +246,7 @@ export const peopleDo = [
 ];
 
 export const fitYes = [
-  "Registered in the United States",
+  "Based in the United States, or anywhere else in the world",
   "Startups and small to mid-sized companies",
   "You sell services to other businesses: agencies, consultancies, professional and technical services, staffing, managed services and more",
   "Operating costs are rising, or workflows have outgrown the way you started",
@@ -255,7 +255,6 @@ export const fitYes = [
 export const fitNo = [
   "Companies that sell physical or packaged products",
   "Consumer-facing (B2C) businesses",
-  "Companies based outside the United States",
   "Software development or IT implementation projects",
 ];
 
@@ -314,11 +313,11 @@ export const faqs = [
   },
   {
     q: "Do you only work with tech companies?",
-    a: "No. We work with any US-registered startup or small to mid-sized company that sells services to other businesses.",
+    a: "No. We work with any startup or small to mid-sized company that sells services to other businesses. Most of our clients are in the United States, and we welcome companies from other countries too.",
   },
   {
     q: "Where is ProVerv based?",
-    a: "ProVerv Consulting is registered in India and works with US clients remotely. Discovery calls run Tuesday to Thursday, 11:00 AM to 2:00 PM Eastern.",
+    a: "ProVerv Consulting is registered in India and works with clients remotely, mainly in the United States. Discovery calls run Tuesday to Thursday, 11:00 AM to 2:00 PM Eastern; if that doesn't suit your time zone, email us and we'll find a time.",
   },
 ];
 

@@ -11,8 +11,8 @@ export default function Privacy() {
       <p className="small">Effective date: December 8, 2026</p>
       <p style={{ marginTop: 24 }}>
         This policy explains how {site.entity} (&ldquo;ProVerv Consulting&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses and
-        shares personal information through provervconsulting.com (the &ldquo;site&rdquo;). It applies to visitors in the United States,
-        including California residents.
+        shares personal information through provervconsulting.com (the &ldquo;site&rdquo;). It applies to all visitors, including
+        California residents.
       </p>
 
       <h2>Information we collect</h2>
