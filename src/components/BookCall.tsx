@@ -17,7 +17,7 @@ type Lead = {
 };
 
 const empty: Lead = { name: "", email: "", company: "", website: "", fn: "", challenge: "", cost: "", location: "" };
-const CALENDLY = process.env.NEXT_PUBLIC_CALENDLY_URL || "";
+const CALENDLY = site.calendly;
 
 function validate(l: Lead) {
   const e: Partial<Record<keyof Lead, string>> = {};

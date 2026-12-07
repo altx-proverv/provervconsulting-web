@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { db, hasDb, sendEmail } from "@/lib/server";
+import { site } from "@/content/site";
 
 // Runs daily (vercel.json). Sends one reminder to qualified leads who
 // submitted the form more than 24 hours ago and haven't booked.
@@ -7,7 +8,7 @@ export async function GET(req: Request) {
   if (req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const calendly = process.env.NEXT_PUBLIC_CALENDLY_URL;
+  const calendly = site.calendly;
   if (!hasDb || !calendly) return NextResponse.json({ sent: 0 });
 
   const cutoff = new Date(Date.now() - 24 * 3600 * 1000).toISOString();

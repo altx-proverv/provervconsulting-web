@@ -2,6 +2,7 @@ export const site = {
   name: "ProVerv Consulting",
   url: "https://www.provervconsulting.com",
   email: "support@proverv.com",
+  calendly: "https://calendly.com/hemal-proverv/audit",
   entity: "ProVerv Consulting OPC Private Limited",
   title: "ProVerv Consulting | AI-powered business operations consulting for US B2B service companies",
   description:

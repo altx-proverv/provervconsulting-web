@@ -126,7 +126,7 @@ export async function POST(req: Request) {
     sendEmail({
       to: lead.email,
       subject: "Your discovery call with ProVerv Consulting",
-      text: prepEmail(first, Boolean(process.env.NEXT_PUBLIC_CALENDLY_URL)),
+      text: prepEmail(first, true),
     }),
   ]);
 
