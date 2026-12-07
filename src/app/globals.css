@@ -941,3 +941,32 @@ a {
 .prose-page p + p {
   margin-top: 12px;
 }
+
+/* ---------- Team ---------- */
+.team {
+  margin-top: clamp(64px, 8vw, 96px);
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.team-grid {
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+}
+@media (min-width: 760px) {
+  .team-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.portrait-sm {
+  max-width: 168px;
+  font-size: 36px;
+}
+.team-name {
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 16px;
+}

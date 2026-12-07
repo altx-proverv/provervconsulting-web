@@ -329,3 +329,19 @@ export const costRanges = [
   "Over $150k a month",
   "Not sure",
 ];
+
+// Photos: add files to public/team/ with these exact names (JPG, portrait, about 800x1000).
+// Until a file exists, the site shows the person's initials.
+export const founder = {
+  name: "Hemal Dua",
+  title: "Founder & CEO",
+  photo: "hemal-dua.jpg",
+  initials: "HD",
+};
+
+export const team = [
+  { name: "Sreeyoga", title: "Business Development Manager", photo: "sreeyoga.jpg", initials: "S" },
+  { name: "Yyashwanth Rao", title: "Chief of Process Excellence", photo: "yyashwanth-rao.jpg", initials: "YR" },
+  { name: "Kamya", title: "Product Manager", photo: "kamya.jpg", initials: "K" },
+  { name: "Asmit Verma", title: "Technical Architect", photo: "asmit-verma.jpg", initials: "AV" },
+];
