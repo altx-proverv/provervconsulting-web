@@ -9,6 +9,31 @@ export const NOTIFY = process.env.LEAD_NOTIFY_EMAIL || "support@proverv.com";
 
 export const hasDb = Boolean(SB_URL && SB_KEY);
 
+// Google Sheet lead log (Apps Script web app in google-sheet/Code.gs).
+// Set LEADS_SHEET_URL (the web app URL) and LEADS_SHEET_TOKEN (the TOKEN in the script) in Vercel.
+const SHEET_URL = process.env.LEADS_SHEET_URL || "";
+const SHEET_TOKEN = process.env.LEADS_SHEET_TOKEN || "";
+export const hasSheet = Boolean(SHEET_URL && SHEET_TOKEN);
+
+export async function toSheet(payload: Record<string, unknown>) {
+  if (!hasSheet) return false;
+  try {
+    const res = await fetch(SHEET_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, token: SHEET_TOKEN }),
+      redirect: "follow",
+      cache: "no-store",
+    });
+    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (!data.ok) console.error("Sheet write failed", res.status, data.error);
+    return Boolean(data.ok);
+  } catch (e) {
+    console.error("Sheet write error", e);
+    return false;
+  }
+}
+
 export async function db(path: string, init: RequestInit & { prefer?: string } = {}) {
   if (!SB_URL || !SB_KEY) throw new Error("Database not configured");
   const res = await fetch(`${SB_URL}/rest/v1/${path}`, {

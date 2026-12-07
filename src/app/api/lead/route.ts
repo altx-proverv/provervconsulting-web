@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import {
   db,
   hasDb,
+  hasSheet,
   NOTIFY,
   prepEmail,
   rateLimited,
   sendEmail,
+  toSheet,
   verifyTurnstile,
 } from "@/lib/server";
 
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
   }
 
   // Never accept a lead we can't store or forward.
-  if (!hasDb && !process.env.RESEND_API_KEY) {
+  if (!hasDb && !hasSheet && !process.env.RESEND_API_KEY) {
     return NextResponse.json(
       { error: "Booking isn't switched on yet." },
       { status: 503 },
@@ -101,8 +103,31 @@ export async function POST(req: Request) {
         { status: 500 },
       );
     }
-  } else {
-    console.warn("[lead not stored: database not configured]", lead.email);
+  }
+  if (!id) id = crypto.randomUUID();
+
+  const savedToSheet = await toSheet({
+    action: "add",
+    lead: {
+      received: new Date().toISOString(),
+      id,
+      name: lead.full_name,
+      email: lead.email,
+      personalEmail: freeMail,
+      company: lead.company,
+      website: lead.website,
+      location: lead.company_location,
+      fn: lead.business_function,
+      challenge: lead.challenge,
+      cost: lead.monthly_cost_range || "",
+      source: lead.source_section,
+      utmSource: lead.utm_source || "",
+      utmMedium: lead.utm_medium || "",
+      utmCampaign: lead.utm_campaign || "",
+    },
+  });
+  if (!hasDb && !savedToSheet) {
+    console.warn("[lead not stored in a database or sheet; email only]", lead.email);
   }
 
   const first = lead.full_name.split(" ")[0];
