@@ -1116,7 +1116,8 @@ a {
   stroke: var(--blue);
   stroke-width: 2.2;
 }
-.eco-particle { fill: var(--blue); }
+.eco-particle-core { fill: var(--blue); }
+.eco-particle-halo { fill: var(--blue); opacity: 0.16; }
 .eco-grid, .eco-glow, .eco-ring, .eco-path, .eco-particle, .eco-hub { pointer-events: none; }
 
 .eco-hub-pulse { fill: var(--blue-tint); stroke: rgba(36, 77, 182, 0.2); stroke-width: 1; }
@@ -1163,26 +1164,61 @@ a {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 42cqw;
+  width: 44cqw;
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 2;
 }
 .eco-panel-slot > * { pointer-events: auto; }
-.eco-hint {
+.eco-controls {
   margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.eco-hint {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink-3);
   text-align: center;
   transition: opacity 200ms ease;
 }
+.eco-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.eco-pause:hover { color: var(--ink); }
+.eco-pause-icon {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  /* two bars = pause */
+  background:
+    linear-gradient(currentColor, currentColor) 1px 0 / 3px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) 6px 0 / 3px 10px no-repeat;
+}
+.eco-pause-icon.is-paused {
+  /* triangle = play */
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
 .eco-hint.is-hidden { opacity: 0; }
 .eco-panel {
   background: var(--paper);
   border: 1px solid var(--rule);
   box-shadow: 0 24px 48px -28px rgba(21, 21, 27, 0.4), 0 0 0 8px var(--blue-tint);
-  padding: 2.4cqw 2.6cqw;
+  padding: 1.9cqw 2.4cqw;
   text-align: center;
 }
 .eco-panel-k {
@@ -1191,20 +1227,34 @@ a {
   color: var(--ink-3);
 }
 .eco-panel-t {
-  margin-top: 6px;
+  margin-top: 4px;
   font-family: var(--serif);
-  font-size: clamp(16px, 3.2cqw, 24px);
+  font-size: clamp(16px, 3cqw, 23px);
   line-height: 1.1;
   color: var(--ink);
 }
 .eco-panel-d {
-  margin-top: 8px;
-  font-size: clamp(12.5px, 2.05cqw, 14.5px);
+  margin-top: 6px;
+  font-size: clamp(13px, 1.9cqw, 14px);
   line-height: 1.5;
   color: var(--ink-2);
 }
+.eco-panel-x {
+  margin-top: 1cqw;
+  font-size: clamp(12.5px, 1.75cqw, 13px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.eco-panel-x span {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(10px, 1.5cqw, 11px);
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
 .eco-panel-a {
-  margin-top: 1.6cqw;
+  margin-top: 1.2cqw;
   font-size: clamp(13px, 2.05cqw, 14.5px);
   display: flex;
   align-items: center;
@@ -1334,5 +1384,28 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .eh-in, .eh-strip li { animation: none; }
   .eh-strip-runner { display: none; }
+  .eco-pause { display: none; }
   .eco-path, .eco-node-mark, .eco-node-halo, .eco-node-ring { transition: none; }
+}
+
+/* Standalone component preview (/lab/ecosystem) */
+.lab {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px var(--gutter);
+}
+.lab-frame {
+  width: min(100%, 760px, calc(100svh - 140px));
+}
+@media (max-width: 639px) {
+  .lab-frame { width: calc(100% - 36px); }
+}
+
+/* When the graphic is small and the card sits over the hub, keep the card to the essentials
+   so the text stays readable and the card stays inside the ring of nodes. */
+@media (min-width: 640px) {
+  @container (max-width: 639px) {
+    .eco-panel-x { display: none; }
+  }
 }

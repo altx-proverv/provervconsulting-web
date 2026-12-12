@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { AnimatePresence, motion } from "motion/react";
-import { services } from "@/content/site";
+import { capabilities } from "@/content/site";
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
@@ -54,8 +54,9 @@ const GEO = FUNCTIONS.map((f, i) => {
   return { ...f, a, node, d, anchor, label, ly, name };
 });
 
-const statementFor = (serviceId: string) => services.find((s) => s.id === serviceId)?.statement ?? "";
-const nameFor = (serviceId: string) => services.find((s) => s.id === serviceId)?.name ?? "";
+// Capability content comes from the final company deck (slides 6–9), via site.ts.
+const capFor = (serviceId: string) => capabilities.find((c) => c.id === serviceId)!;
+const nameFor = (serviceId: string) => capFor(serviceId).name;
 
 const PARTICLES = 2;
 
@@ -65,6 +66,19 @@ export default function BusinessOperationsEcosystem() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const nodeRefs = useRef<(SVGGElement | null)[]>([]);
+  // Persistent motion can be paused by the visitor (WCAG 2.2.2); off-screen and hidden tabs pause too.
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const visibleRef = useRef(true);
+  const ambientRef = useRef<gsap.core.Animation[]>([]);
+  const applyRun = useCallback(() => {
+    const on = visibleRef.current && !pausedRef.current;
+    ambientRef.current.forEach((t) => (on ? t.resume() : t.pause()));
+  }, []);
+  useEffect(() => {
+    pausedRef.current = paused;
+    applyRun();
+  }, [paused, applyRun]);
 
   const active = hovered ?? selected;
 
@@ -138,13 +152,19 @@ export default function BusinessOperationsEcosystem() {
       const glow = gsap.to(".eco-glow", { scale: 1.08, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut", svgOrigin: "360 360", delay: 1.6 });
       const spin = gsap.to(".eco-ring-ticks", { rotation: 360, duration: 140, repeat: -1, ease: "none", svgOrigin: "360 360" });
       const spin2 = gsap.to(".eco-ring-mid", { rotation: -360, duration: 220, repeat: -1, ease: "none", svgOrigin: "360 360" });
-      const ambient = [breathe, glow, spin, spin2, ...loops];
+      ambientRef.current = [breathe, glow, spin, spin2, ...loops];
+      applyRun();
 
       // Pause everything when off screen or the tab is hidden.
-      const run = (on: boolean) => ambient.forEach((t) => (on ? t.resume() : t.pause()));
-      const io = new IntersectionObserver(([e]) => run(e.isIntersecting));
+      const io = new IntersectionObserver(([e]) => {
+        visibleRef.current = e.isIntersecting && !document.hidden;
+        applyRun();
+      });
       io.observe(svg);
-      const onVis = () => run(!document.hidden);
+      const onVis = () => {
+        visibleRef.current = !document.hidden;
+        applyRun();
+      };
       document.addEventListener("visibilitychange", onVis);
 
       // Subtle pointer parallax, max 8px, fine pointers only.
@@ -183,7 +203,7 @@ export default function BusinessOperationsEcosystem() {
       };
     }
     },
-    { scope: svgRef }
+    { scope: svgRef, dependencies: [applyRun] }
   );
 
   // --- Selection and keyboard ---
@@ -269,7 +289,10 @@ export default function BusinessOperationsEcosystem() {
           <g aria-hidden="true">
             {GEO.map((g, i) =>
               Array.from({ length: PARTICLES }, (_, k) => (
-                <circle key={`${g.id}-${k}`} id={`eco-p-${i}-${k}`} className="eco-particle" r={3.2} cx={0} cy={0} />
+                <g key={`${g.id}-${k}`} id={`eco-p-${i}-${k}`} className="eco-particle">
+                  <circle className="eco-particle-halo" r={8} />
+                  <circle className="eco-particle-core" r={3} />
+                </g>
               ))
             )}
           </g>
@@ -324,7 +347,18 @@ export default function BusinessOperationsEcosystem() {
         </g>
       </svg>
 
-      <p className={`eco-hint${sel ? " is-hidden" : ""}`}>Select a function to explore</p>
+      <div className="eco-controls">
+        <p className={`eco-hint${sel ? " is-hidden" : ""}`}>Select a function to explore</p>
+        <button
+          type="button"
+          className="eco-pause"
+          aria-pressed={paused}
+          onClick={() => setPaused((p) => !p)}
+        >
+          <span aria-hidden="true" className={`eco-pause-icon${paused ? " is-paused" : ""}`} />
+          {paused ? "Play animation" : "Pause animation"}
+        </button>
+      </div>
 
       {/* Capability panel: opens from the hub */}
       <div className="eco-panel-slot" aria-live="polite">
@@ -338,9 +372,12 @@ export default function BusinessOperationsEcosystem() {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="eco-panel-k">Function {String(selected! + 1).padStart(2, "0")} / 10</p>
+              <p className="eco-panel-k">{capFor(sel.service).num} / 10</p>
               <p className="eco-panel-t">{nameFor(sel.service)}</p>
-              <p className="eco-panel-d">{statementFor(sel.service)}</p>
+              <p className="eco-panel-d">{capFor(sel.service).summary}</p>
+              <p className="eco-panel-x">
+                <span>Delivers</span> {capFor(sel.service).delivers}
+              </p>
               <div className="eco-panel-a">
                 <a href="#services" className="link">Explore our functions</a>
                 <button type="button" className="eco-close" onClick={() => setSelected(null)} aria-label="Close function details">

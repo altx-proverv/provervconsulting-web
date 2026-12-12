@@ -405,3 +405,109 @@ export const team = [
   { name: "Kamya", title: "Product Manager", photo: "kamya.jpg", initials: "K" },
   { name: "Asmit Verma", title: "Technical Architect", photo: "asmit-verma.jpg", initials: "AV" },
 ];
+
+// The ten consulting areas as defined in the final company deck (slides 6–9).
+// Used by the Business Operations Ecosystem graphic and, later, the functions explorer.
+// High-level capabilities only: the internal microservice taxonomy stays out of the website.
+export type Capability = {
+  id: string;
+  num: string;
+  name: string;
+  summary: string;
+  assesses: string;
+  audits: string;
+  delivers: string;
+};
+
+export const capabilities: Capability[] = [
+  {
+    id: "sales",
+    num: "01",
+    name: "Sales Operations",
+    summary: "CRM workflow, pipeline administration, forecasting, and reporting efficiency.",
+    assesses: "Manual CRM entry, forecast inaccuracy, quote-to-close handoffs.",
+    audits: "CRM hygiene, pipeline stages, sales-to-delivery handoffs.",
+    delivers: "Standardized CRM governance, lean SOPs & pipeline scorecard.",
+  },
+  {
+    id: "procurement",
+    num: "02",
+    name: "Procurement Operations",
+    summary: "Purchasing process, sourcing workflow, supplier coordination, and spend visibility.",
+    assesses: "Maverick spend, fragmented vendor/SaaS renewals, slow approvals, low cost visibility.",
+    audits: "Requisition workflows, vendor onboarding, recurring spend & renewal calendars.",
+    delivers: "Tiered approval matrix, vendor intake SOPs & spend-visibility governance.",
+  },
+  {
+    id: "customer-success",
+    num: "03",
+    name: "Customer Success Operations",
+    summary: "Onboarding, renewal workflows, account health, and service coordination.",
+    assesses: "Delayed client kickoff, reactive renewals, fragmented handoffs.",
+    audits: "Post-sale onboarding steps, account health & escalation paths.",
+    delivers: "Standardized onboarding playbooks, health indicators & KPI cadence.",
+  },
+  {
+    id: "finance",
+    num: "04",
+    name: "Finance Operations",
+    summary: "Billing, collections workflow, reconciliation preparation, and expense processes.",
+    assesses: "Delayed invoicing, manual time-to-bill reconciliation, slow collections & messy expenses.",
+    audits: "Invoicing triggers, AR follow-up, pre-close prep & expense approvals.",
+    delivers: "Billing-trigger SOPs, collections escalation workflows & cash-cycle visibility.",
+  },
+  {
+    id: "people",
+    num: "05",
+    name: "HR & Recruitment Operations",
+    summary: "Hiring workflows, ATS processes, scheduling, and employee onboarding.",
+    assesses: "Slow interview scheduling, underutilized ATS, inconsistent scoring & fragmented onboarding.",
+    audits: "Requisition-to-offer workflows, ATS stages & Day-1 onboarding checklists.",
+    delivers: "Streamlined ATS workflows, scorecard SOPs & unified onboarding blueprints.",
+  },
+  {
+    id: "reporting",
+    num: "06",
+    name: "Executive Reporting & Decision Support",
+    summary: "Executive reporting, meeting workflows, and cross-functional action tracking.",
+    assesses: "Manual leadership reporting, unproductive recurring meetings & dropped action items.",
+    audits: "Weekly/monthly reporting prep, meeting cadences & decision-tracking logs.",
+    delivers: "Executive brief templates, meeting-to-action SOPs & operating-rhythm blueprint.",
+  },
+  {
+    id: "delivery",
+    num: "07",
+    name: "Service Delivery Operations",
+    summary: "Project intake, resourcing, delivery workflows, and utilization.",
+    assesses: "Scope creep, idle capacity, rework & shrinking project margins.",
+    audits: "Project intake, resourcing, delivery workflows & utilization.",
+    delivers: "Intake rules, resourcing rhythm, delivery standards & margin tracking.",
+  },
+  {
+    id: "marketing",
+    num: "08",
+    name: "Marketing Operations",
+    summary: "Campaign processes, lead handoffs, segmentation, and performance reporting.",
+    assesses: "Slow MQL-to-sales handoffs, campaign QA gaps, manual reporting.",
+    audits: "Campaign checklists, CRM sync, lead routing & attribution effort.",
+    delivers: "Lead-routing architecture, funnel specs & marketing-to-sales SLA.",
+  },
+  {
+    id: "contracts",
+    num: "09",
+    name: "Contract Lifecycle Operations",
+    summary: "Approvals, repositories, obligations, renewals, and contract workflows.",
+    assesses: "Scattered agreements, slow redline loops, missed renewals & untracked obligations.",
+    audits: "Request-to-signature workflow, repository structure & obligation handoffs.",
+    delivers: "Centralized contract taxonomy, approval workflows & renewal alert playbook.",
+  },
+  {
+    id: "data",
+    num: "10",
+    name: "Research & Data Operations",
+    summary: "Research workflows, verification, enrichment, and internal data quality.",
+    assesses: "Duplicate CRM records, stale account data, inconsistent research & manual prep.",
+    audits: "Data intake sources, deduplication rules, enrichment & hygiene ownership.",
+    delivers: "Data-hygiene SOPs, validation rules & ongoing data-quality scorecard.",
+  },
+];
