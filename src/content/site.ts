@@ -365,36 +365,28 @@ export const caseStudies: CaseStudy[] = [
 
 export const faqs = [
   {
-    q: "What happens on the free discovery call?",
-    a: "It's a short video call. You tell us about one function or workflow and the problem you see. We ask how the work runs today. Before the call ends, we tell you honestly whether a Business Operations Audit makes sense and what it would cover. There's no obligation.",
+    q: "Where do we start?",
+    a: "With the one function or workflow that costs you the most, whether that is billing, procurement, onboarding or delivery. If you already know where the pain is, we start there. If you don't, the Audit pinpoints it with evidence. Focusing on one area means faster findings and a decision you can act on.",
   },
   {
-    q: "How is pricing set?",
-    a: "Pricing is engagement-based: we agree the scope first, then send a written proposal. The Business Operations Audit is the entry engagement, and ongoing advisory is available as a retainer. We don't publish prices because no two scopes are the same.",
+    q: "What do we walk away with?",
+    a: "An Operational Audit Report your leadership can act on. It maps how the work runs today, shows where time, money and effort are lost, and ranks the improvement opportunities by impact and effort. Where your data supports it, opportunities are sized, so you know what is worth fixing first.",
   },
   {
-    q: "What do we get from an Audit?",
-    a: "A written Operational Audit Report covering how the function runs today, where cost and effort are lost, and the improvement opportunities we recommend, ranked by impact and effort. We walk your leadership through it.",
+    q: "What are we committing to?",
+    a: "Only the Audit. Scope, deliverable and fee are agreed in a written proposal before any work begins, so there are no open-ended programs or surprise invoices. Diagnose, Design and Advise are optional. You move forward only when the Audit findings justify it.",
   },
   {
-    q: "Do you implement the solution?",
-    a: "No. Implementation is your team's responsibility. We audit, diagnose and design the solution, then advise you through an ongoing retainer while your team puts it in place.",
+    q: "How much of our team's time does it take?",
+    a: "Very little. Most of the analysis runs on your existing data, documents and system exports, with AI speeding up the review. We hold short, scheduled sessions with the people who run the work, so day-to-day operations continue without disruption.",
   },
   {
-    q: "Can you guarantee savings?",
-    a: "No one honestly can. Results depend on the function, where it starts, the scope we agree and how much of the plan you put into practice. We size opportunities from your own data and tell you when the evidence isn't strong enough to put a number on it.",
+    q: "Is our data protected?",
+    a: "Yes. We sign a mutual NDA before you share anything. We request only the data the analysis needs, use only tools you approve, and remove personal details wherever possible. Your information is never shared outside the engagement.",
   },
   {
-    q: "How do you handle our data?",
-    a: "We sign a confidentiality agreement before you share anything sensitive. We only use tools you have agreed to, ask for the minimum data the analysis needs, and remove personal details wherever we can.",
-  },
-  {
-    q: "Who do you work with?",
-    a: "B2B service organizations and government and public sector institutions, globally. ProVerv does not serve product, retail or consumer (B2C) businesses.",
-  },
-  {
-    q: "Where do you operate?",
-    a: "ProVerv Consulting serves clients globally through a remote delivery model. Engagements are conducted in English.",
+    q: "Who implements the changes?",
+    a: "Your team does, and that is by design. Changes your people own are the ones that last, and you never become dependent on an outside firm. We design the solution with your team and stay on as advisors on retainer, reviewing progress and adjusting the design as results come in.",
   },
 ];
 
