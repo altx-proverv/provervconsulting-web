@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { AnimatePresence, motion } from "motion/react";
 import { services } from "@/content/site";
 
-gsap.registerPlugin(MotionPathPlugin);
+gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
 // ---------------------------------------------------------------------------
 // Geometry: 720 x 720 viewBox, hub at 360,360, ten functions at equal angles.
@@ -68,13 +69,14 @@ export default function BusinessOperationsEcosystem() {
   const active = hovered ?? selected;
 
   // --- Motion: entrance, particles, breathing hub, ambient rings, parallax ---
-  useEffect(() => {
+  // useGSAP (official React integration) scopes selectors to the SVG and reverts everything on unmount.
+  useGSAP(
+    () => {
     const svg = svgRef.current;
     const fig = figRef.current;
     if (!svg || !fig) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const ctx = gsap.context(() => {
+    {
       const paths = gsap.utils.toArray<SVGPathElement>(".eco-path", svg);
       if (reduced) {
         gsap.set(".eco-particle", { autoAlpha: 0 });
@@ -179,10 +181,10 @@ export default function BusinessOperationsEcosystem() {
         document.removeEventListener("visibilitychange", onVis);
         offMove();
       };
-    }, svg);
-
-    return () => ctx.revert();
-  }, []);
+    }
+    },
+    { scope: svgRef }
+  );
 
   // --- Selection and keyboard ---
   const select = useCallback((i: number | null) => setSelected((cur) => (cur === i ? null : i)), []);

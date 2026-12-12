@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import SimplePage from "@/components/SimplePage";
 import { site } from "@/content/site";
@@ -19,7 +20,7 @@ export default function Booked() {
       <p style={{ marginTop: 24 }}>
         Need to change something? Use the link in your calendar invitation, or email <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
-      <p style={{ marginTop: 40 }}><a href="/" className="link">Back to the home page</a></p>
+      <p style={{ marginTop: 40 }}><Link href="/" className="link">Back to the home page</Link></p>
     </SimplePage>
   );
 }

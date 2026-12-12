@@ -19,8 +19,8 @@ export default function Services() {
 
   return (
     <div>
-      <p className="h3" id="selector-label">What's slowing you down?</p>
-      <p className="small" style={{ marginTop: 4 }}>Pick the closest match to see where we'd start.</p>
+      <p className="h3" id="selector-label">What&apos;s slowing you down?</p>
+      <p className="small" style={{ marginTop: 4 }}>Pick the closest match to see where we&apos;d start.</p>
       <div className="chips" role="group" aria-labelledby="selector-label">
         {services.map((s) => (
           <button key={s.id} type="button" className="chip" aria-pressed={picked === s.id} onClick={() => pick(s.id)}>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 
 export default function Footer() {
@@ -5,7 +6,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="wrap foot-grid">
         <div>
-          <a href="/" className="wordmark">ProVerv<span style={{ color: "rgba(247,247,244,.6)" }}>Consulting</span></a>
+          <Link href="/" className="wordmark">ProVerv<span style={{ color: "rgba(247,247,244,.6)" }}>Consulting</span></Link>
           <p style={{ marginTop: 12, maxWidth: "46ch" }}>
             AI-powered business operations consulting for B2B service organizations and the public sector. ProVerv Consulting is a trading name of {site.entity}, a
             company registered in India.
