@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { services } from "@/content/site";
 
-export function prefillAndScroll(fn: string, challenge: string) {
-  window.dispatchEvent(new CustomEvent("proverv:prefill", { detail: { fn, challenge } }));
+function toBooking() {
   document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -43,31 +42,27 @@ export default function Services() {
                 onClick={() => setOpen(isOpen ? null : s.id)}
               >
                 <span className="svc-name">{s.name}</span>
-                <span className="svc-scope">{s.scope}</span>
+                <span className="svc-scope">{s.statement}</span>
                 <span className="svc-toggle" aria-hidden="true" />
               </button>
               {isOpen && (
                 <div id={`svc-${s.id}`}>
-                  <div className="svc-body">
+                  <div className="svc-body svc-body-2">
                     <div>
-                      <p className="h3" style={{ fontSize: 16 }}>Audit</p>
-                      <p>{s.audit}</p>
+                      <p className="h3" style={{ fontSize: 16 }}>Problems we address</p>
+                      <ul className="svc-problems">
+                        {s.problems.map((p) => (
+                          <li key={p}>{p}</li>
+                        ))}
+                      </ul>
                     </div>
                     <div>
-                      <p className="h3" style={{ fontSize: 16 }}>Diagnose</p>
-                      <p>{s.diagnose}</p>
-                    </div>
-                    <div>
-                      <p className="h3" style={{ fontSize: 16 }}>Design</p>
-                      <p>{s.design}</p>
-                    </div>
-                    <div>
-                      <p className="h3" style={{ fontSize: 16 }}>Advise</p>
-                      <p>{s.advise}</p>
+                      <p className="h3" style={{ fontSize: 16 }}>What you receive</p>
+                      <p>{s.deliverables}</p>
                     </div>
                   </div>
                   <div style={{ padding: picked === s.id ? "0 20px 28px" : "0 0 28px" }}>
-                    <button type="button" className="link" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit" }} onClick={() => prefillAndScroll(s.name, s.challenge)}>
+                    <button type="button" className="link" style={{ background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit" }} onClick={toBooking}>
                       Talk to us about {s.name}
                     </button>
                   </div>

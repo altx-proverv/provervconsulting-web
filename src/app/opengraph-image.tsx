@@ -24,7 +24,7 @@ export default async function Image() {
           <div style={{ width: 72, height: 3, background: "#a83828", marginTop: 36 }} />
         </div>
         <div style={{ fontFamily: "Sans", fontSize: 26, color: "#4a4a55" }}>
-          Business operations consulting for US B2B service companies
+          AI-powered business operations consulting
         </div>
       </div>
     ),
