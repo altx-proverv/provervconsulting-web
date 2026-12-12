@@ -10,8 +10,8 @@ import {
   caseStudies,
   drivers,
   faqs,
-  fitNo,
-  fitYes,
+  outOfScope,
+  sectors,
   peopleDo,
   problems,
   reasons,
@@ -72,8 +72,8 @@ export default function Home() {
             <div className="hero-fit">
               <p className="small">Who it&apos;s for</p>
               <p className="body">
-                Service companies, government institutions and public sector organizations whose costs have grown faster than their
-                clarity. We work globally, in English.
+                B2B service organizations and public sector institutions, from early-stage ventures to established enterprises.
+                Serving clients globally.
               </p>
             </div>
           </div>
@@ -86,7 +86,7 @@ export default function Home() {
               <h2 id="problem-h" className="h2">Growth adds cost faster than it adds clarity.</h2>
               <p className="body" style={{ marginTop: 24 }}>
                 Organizations rarely overspend in one obvious place. Cost builds up in the gaps between people, tools and teams, and
-                it hides inside work that looks normal. Sound familiar?
+                it hides inside work that looks normal.
               </p>
             </div>
             <ul className="rule-list symptoms">
@@ -186,24 +186,25 @@ export default function Home() {
         <section id="fit" className="section" aria-labelledby="fit-h">
           <div className="wrap split">
             <div>
-              <h2 id="fit-h" className="h2">Built for service organizations.</h2>
+              <h2 id="fit-h" className="h2">Industries and sectors served.</h2>
               <p className="body" style={{ marginTop: 24 }}>
-                We work with organizations that deliver services, wherever they are. If you&apos;re not sure you fit, ask on the call.
+                ProVerv serves B2B service organizations and public sector institutions globally, from early-stage ventures to
+                established enterprises.
               </p>
             </div>
             <div className="fit">
               <div>
-                <h3 className="h3">We work with</h3>
+                <h3 className="h3">Sectors served</h3>
                 <ul className="rule-list">
-                  {fitYes.map((x) => (
+                  {sectors.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
               </div>
               <div className="no">
-                <h3 className="h3">Not a fit</h3>
+                <h3 className="h3">Outside our scope</h3>
                 <ul className="rule-list">
-                  {fitNo.map((x) => (
+                  {outOfScope.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>

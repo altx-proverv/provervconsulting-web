@@ -276,35 +276,38 @@ export const peopleDo = [
   "Stand behind every recommendation we make",
 ];
 
-export const fitYes = [
-  "B2B service companies: consultancies, agencies, IT and technology services, BPO and shared services, professional services, staffing, logistics and fleet services, and more",
-  "Government institutions and public sector organizations",
-  "From early-stage startups to established organizations",
-  "Anywhere in the world, where we can work together in English",
+export const sectors = [
+  "Professional services and consulting",
+  "IT and technology services",
+  "Business process outsourcing (BPO) and shared services",
+  "Marketing, creative and digital agencies",
+  "Logistics, mobility and fleet services",
+  "Government and public sector institutions",
 ];
 
-export const fitNo = [
-  "Companies that sell physical or packaged products, including product e-commerce",
-  "Consumer-facing (B2C) businesses",
-  "Software development or IT implementation projects",
+export const outOfScope = [
+  "Product manufacturing, retail and e-commerce",
+  "Consumer (B2C) businesses",
+  "Software development and IT implementation",
+  "Staff augmentation and managed services",
 ];
 
 export const reasons = [
   {
-    name: "Operating experience",
-    text: "Led by a founder with about 20 years running operations, including roles at Google and Amazon. We have done this work, not only studied it.",
+    name: "Practitioner-led",
+    text: "Led by a founder with approximately 20 years of operations leadership, including roles at Google and Amazon.",
   },
   {
-    name: "A defined method",
-    text: "Every engagement follows Audit, Diagnose, Design, Advise, with a written deliverable at each stage.",
+    name: "Structured methodology",
+    text: "A four-stage framework (Audit, Diagnose, Design, Advise) with a defined deliverable at every stage.",
   },
   {
-    name: "Scoped before we start",
-    text: "We agree the function, the questions and the deliverable before any fee. No open-ended programs.",
+    name: "Defined scope",
+    text: "Scope, objectives and deliverables are agreed in writing before every engagement begins.",
   },
   {
-    name: "Honest numbers",
-    text: "We size opportunities from your own data. Where the data doesn't support a figure, we don't give one.",
+    name: "Evidence-based recommendations",
+    text: "Opportunities are sized from client data. Estimates are provided only where the evidence supports them.",
   },
 ];
 
@@ -387,11 +390,11 @@ export const faqs = [
   },
   {
     q: "Who do you work with?",
-    a: "B2B service companies of every size, from startups to established firms, and government institutions and public sector organizations. We don't work with product companies or consumer businesses.",
+    a: "B2B service organizations and government and public sector institutions, from early-stage ventures to established enterprises. ProVerv does not serve product, retail or consumer (B2C) businesses.",
   },
   {
-    q: "Where is ProVerv based?",
-    a: "ProVerv Consulting is registered in India and works with clients around the world, remotely and in English. When you book, Calendly shows available times in your own time zone.",
+    q: "Where do you operate?",
+    a: "ProVerv Consulting serves clients globally through a remote delivery model. Engagements are conducted in English.",
   },
 ];
 
