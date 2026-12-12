@@ -4,6 +4,7 @@ import Method from "@/components/Method";
 import Services from "@/components/Services";
 import BookButton from "@/components/BookButton";
 import Portrait from "@/components/Portrait";
+import OperatingMap from "@/components/OperatingMap";
 import {
   aiStages,
   auditOutline,
@@ -51,30 +52,28 @@ export default function Home() {
       <Header />
       <main id="main">
         {/* Hero */}
-        <section id="top" className="hero">
-          <div className="wrap">
-            <div className="hero-grid">
-              <div>
-                <h1 className="display reveal">Your business operations could cost less.</h1>
-                <div className="hero-rule" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="lede reveal reveal-2">
-                  AI-powered business operations consulting for B2B service companies and the public sector. Every engagement
-                  starts with a Business Operations Audit of how the work actually gets done.
-                </p>
-                <div className="hero-actions reveal reveal-3">
-                  <BookButton />
-                  <a href="#method" className="link">See how we work</a>
-                </div>
-              </div>
-            </div>
-            <div className="hero-fit">
-              <p className="small">Who it&apos;s for</p>
-              <p className="body">
-                B2B service organizations and public sector institutions, globally.
+        <section id="top" className="hx" aria-labelledby="hx-h">
+          <div className="wrap hx-grid">
+            <div className="hx-copy">
+              <h1 id="hx-h" className="hx-title">
+                Your business operations could cost less.
+              </h1>
+              <p className="hx-lede">
+                AI-powered business operations consulting for B2B service companies, government institutions and the
+                public sector.
               </p>
+              <div className="hx-actions">
+                <BookButton />
+                <a href="#method" className="link">See how we work</a>
+              </div>
             </div>
+            <figure className="hx-map">
+              <OperatingMap />
+              <figcaption className="hx-legend">
+                <span><i className="dot dot-blue" aria-hidden="true" /> Work moving between functions</span>
+                <span><i className="dot dot-red" aria-hidden="true" /> Where cost leaks out</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
