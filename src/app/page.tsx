@@ -4,7 +4,7 @@ import Method from "@/components/Method";
 import Services from "@/components/Services";
 import BookButton from "@/components/BookButton";
 import Portrait from "@/components/Portrait";
-import OperatingMap from "@/components/OperatingMap";
+import BusinessOperationsEcosystem from "@/components/BusinessOperationsEcosystem";
 import {
   aiStages,
   auditOutline,
@@ -52,29 +52,39 @@ export default function Home() {
       <Header />
       <main id="main">
         {/* Hero */}
-        <section id="top" className="hx" aria-labelledby="hx-h">
-          <div className="wrap hx-grid">
-            <div className="hx-copy">
-              <h1 id="hx-h" className="hx-title">
-                Your business operations could cost less.
+        <section id="top" className="eh" aria-labelledby="eh-h">
+          <div className="wrap eh-grid">
+            <div className="eh-copy">
+              <p className="eh-eyebrow eh-in" style={{ ["--i" as string]: 0 }}>AI-powered business operations consulting</p>
+              <h1 id="eh-h" className="eh-title">
+                <span className="eh-in" style={{ ["--i" as string]: 1 }}>Complexity in.</span>
+                <span className="eh-in" style={{ ["--i" as string]: 2 }}>Clarity out.</span>
               </h1>
-              <p className="hx-lede">
-                AI-powered business operations consulting for B2B service companies, government institutions and the
-                public sector.
-              </p>
-              <div className="hx-actions">
-                <BookButton />
-                <a href="#method" className="link">See how we work</a>
+              <p className="eh-sub eh-in" style={{ ["--i" as string]: 3 }}>Rethink the way your business operates.</p>
+              <div className="eh-actions eh-in" style={{ ["--i" as string]: 4 }}>
+                <a href="#method" className="btn">Explore our approach</a>
+                <BookButton label="Start a conversation" className="link" />
               </div>
             </div>
-            <figure className="hx-map">
-              <OperatingMap />
-              <figcaption className="hx-legend">
-                <span><i className="dot dot-blue" aria-hidden="true" /> Work moving between functions</span>
-                <span><i className="dot dot-red" aria-hidden="true" /> Where cost leaks out</span>
-              </figcaption>
-            </figure>
+            <div className="eh-visual">
+              <BusinessOperationsEcosystem />
+            </div>
           </div>
+          <nav className="wrap eh-strip" aria-label="Our consulting methodology">
+            <ol>
+              {["Audit", "Diagnose", "Design", "Advise"].map((s, i) => (
+                <li key={s} style={{ ["--i" as string]: i }}>
+                  <a href="#method">
+                    <span className="eh-strip-n">0{i + 1}</span>
+                    <span className="eh-strip-t">{s}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <div className="eh-strip-track" aria-hidden="true">
+              <span className="eh-strip-runner" />
+            </div>
+          </nav>
         </section>
 
         {/* Problem */}
