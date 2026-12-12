@@ -72,8 +72,7 @@ export default function Home() {
             <div className="hero-fit">
               <p className="small">Who it&apos;s for</p>
               <p className="body">
-                B2B service organizations and public sector institutions, from early-stage ventures to established enterprises.
-                Serving clients globally.
+                B2B service organizations and public sector institutions, globally.
               </p>
             </div>
           </div>
@@ -121,7 +120,7 @@ export default function Home() {
             <div className="split" style={{ marginBottom: 48 }}>
               <h2 id="drivers-h" className="h2">Where operating cost hides.</h2>
               <p className="lede" style={{ alignSelf: "end" }}>
-                In every Audit we look for the same six sources of waste. Most functions have at least three.
+                Within the function or workflow in scope, every Audit examines six common sources of operating cost.
               </p>
             </div>
             <div className="drivers">
@@ -143,10 +142,10 @@ export default function Home() {
         <section id="services" className="section" aria-labelledby="services-h">
           <div className="wrap">
             <div className="split" style={{ marginBottom: 56 }}>
-              <h2 id="services-h" className="h2">Ten functions we review.</h2>
+              <h2 id="services-h" className="h2">Functions we advise on.</h2>
               <p className="lede" style={{ alignSelf: "end" }}>
-                We aren&apos;t tied to one department. Start with the problem that costs you most, and we apply the same four stages to
-                the function behind it.
+                Each engagement focuses on one function or workflow at a time: the one you prioritize, or the one the Audit
+                identifies.
               </p>
             </div>
             <Services />
@@ -188,8 +187,7 @@ export default function Home() {
             <div>
               <h2 id="fit-h" className="h2">Industries and sectors served.</h2>
               <p className="body" style={{ marginTop: 24 }}>
-                ProVerv serves B2B service organizations and public sector institutions globally, from early-stage ventures to
-                established enterprises.
+                ProVerv serves B2B service organizations and public sector institutions globally.
               </p>
             </div>
             <div className="fit">

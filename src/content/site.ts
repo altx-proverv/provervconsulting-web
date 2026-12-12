@@ -390,7 +390,7 @@ export const faqs = [
   },
   {
     q: "Who do you work with?",
-    a: "B2B service organizations and government and public sector institutions, from early-stage ventures to established enterprises. ProVerv does not serve product, retail or consumer (B2C) businesses.",
+    a: "B2B service organizations and government and public sector institutions, globally. ProVerv does not serve product, retail or consumer (B2C) businesses.",
   },
   {
     q: "Where do you operate?",
