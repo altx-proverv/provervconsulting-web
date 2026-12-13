@@ -40,7 +40,7 @@ const LABELS: Record<string, { l1: string; l2: string; short: string }> = {
   data: { l1: "Research & Data", l2: "Operations", short: "Data" },
 };
 
-const PARTICLES = 3;
+const PARTICLES = 4;
 const HUB_TOP = HUB.ground - (HUB.slabs.length - 1) * HUB.step; // top face of the glass slab
 const HUB_CENTER = { x: CX, y: HUB.ground + 6 };
 
@@ -215,7 +215,7 @@ export default function BusinessOperationsEcosystem() {
         for (let k = 0; k < PARTICLES; k++) {
           const el = svg.querySelector(`#boe-pt-${m.i}-${k}`);
           if (!el) continue;
-          const dur = 2.5 + (((m.i * 41 + k * 29) % 100) / 100) * 2;
+          const dur = 2.5 + (((m.i * 41 + k * 29) % 100) / 100) * 2; // 2.5–4.5s
           const p = gsap.timeline({ repeat: -1, delay: 2 + (m.i % 5) * 0.27 + k * (dur / PARTICLES) });
           p.set(el, { autoAlpha: 0 })
             .to(el, { motionPath: { path: `#boe-s-${m.i}`, start: 0, end: 1 }, duration: dur, ease: "power1.inOut" }, 0)
@@ -225,16 +225,34 @@ export default function BusinessOperationsEcosystem() {
         }
       });
 
+      // ---- Insights travel back out from the core; each area flashes as one arrives ----
+      gsap.set(".boe-out", { autoAlpha: 0 });
+      const outward = gsap.timeline({ repeat: -1, delay: 2.6 });
+      const order = [0, 5, 2, 7, 4, 9, 1, 6, 3, 8];
+      order.forEach((i, n) => {
+        const at = n * 1.1;
+        outward
+          .set(`#boe-out-${i}`, { autoAlpha: 0 }, at)
+          .to(`#boe-out-${i}`, { motionPath: { path: `#boe-s-${i}`, start: 1, end: 0 }, duration: 1.6, ease: "power2.inOut" }, at)
+          .to(`#boe-out-${i}`, { autoAlpha: 1, duration: 0.25 }, at)
+          .to(`#boe-out-${i}`, { autoAlpha: 0, duration: 0.3 }, at + 1.35)
+          .fromTo(`#boe-ping-${i}`, { opacity: 0.95 }, { opacity: 0, duration: 1.1, ease: "power2.out" }, at + 1.45);
+      });
+      loops.push(outward);
+
       // ---- Intelligence core: breathing glow, floating crystal, rotating segmented rings ----
       loops.push(
         gsap.to(".boe-core-glow", { scale: 1.12, opacity: 0.75, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut", svgOrigin: `${CX} ${CRYSTAL_MID}` }),
         gsap.to(".boe-crystal-float", { y: -5, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut" }),
-        gsap.to(".boe-seg-a", { strokeDashoffset: -600, duration: 26, repeat: -1, ease: "none" }),
-        gsap.to(".boe-seg-b", { strokeDashoffset: 480, duration: 20, repeat: -1, ease: "none" }),
-        gsap.to(".boe-seg-c", { strokeDashoffset: -900, duration: 60, repeat: -1, ease: "none" }),
-        gsap.to(".boe-seg-d", { strokeDashoffset: 1100, duration: 90, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-a", { strokeDashoffset: -600, duration: 11, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-b", { strokeDashoffset: 480, duration: 8, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-c", { strokeDashoffset: -900, duration: 28, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-d", { strokeDashoffset: 1100, duration: 40, repeat: -1, ease: "none" }),
         gsap.to(".boe-plate", { y: -6, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.9 }),
-        gsap.to(".boe-cube", { y: -8, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.5 })
+        gsap.to(".boe-cube", { y: -10, duration: 2.6, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.5 }),
+        gsap.to(".boe-mod-float", { y: -4, duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: { each: 0.24, from: "random" } }),
+        gsap.to(".boe-sweep", { rotation: 360, duration: 7, repeat: -1, ease: "none", svgOrigin: "0 0" }),
+        gsap.fromTo(".boe-ripple", { scale: 0.55, opacity: 0.55 }, { scale: 1.9, opacity: 0, duration: 3.6, repeat: -1, ease: "power1.out", stagger: { each: 1.2, repeat: -1 }, svgOrigin: `${CX} ${HUB.ground + 10}` })
       );
       ambientRef.current = loops;
       applyRun();
@@ -324,6 +342,7 @@ export default function BusinessOperationsEcosystem() {
     return (
       <g key={m.cap.id} transform={`translate(${m.top.x.toFixed(1)} ${m.top.y.toFixed(1)})`}>
         <g className="boe-mod-in">
+          <g className="boe-mod-float">
           <g
             ref={(el) => {
               modRefs.current[m.i] = el;
@@ -342,6 +361,7 @@ export default function BusinessOperationsEcosystem() {
           >
             <ellipse className="boe-mod-shadow" cx={0} cy={slab + base + 8} rx={w * 1.02} ry={h * 0.95} />
             <ellipse className="boe-mod-halo" cx={0} cy={slab + base + 4} rx={w * 1.5} ry={h * 1.45} />
+            <ellipse id={`boe-ping-${m.i}`} className="boe-mod-ping" cx={0} cy={slab + base + 4} rx={w * 1.6} ry={h * 1.55} />
             <g className="boe-mod-body">
               <path className="boe-mod-base" d={extrusionPath(w, h, r, base)} transform={`translate(0 ${slab})`} />
               <path className="boe-mod-slab" d={extrusionPath(w, h, r, slab)} />
@@ -360,6 +380,7 @@ export default function BusinessOperationsEcosystem() {
               <text className="boe-ls" textAnchor="middle" y={6}>{m.label.short}</text>
             </g>
             <path className="boe-mod-hit" d={diamondPath(w + 12, h + 22, 6, 18)} />
+          </g>
           </g>
         </g>
       </g>
@@ -418,6 +439,10 @@ export default function BusinessOperationsEcosystem() {
               <stop offset="0" stopColor="#3f67d1" />
               <stop offset="0.55" stopColor="#244db6" />
               <stop offset="1" stopColor="#1b3b8f" />
+            </linearGradient>
+            <linearGradient id="boe-g-sweep" x1="0" y1="0" x2="1" y2="-0.5">
+              <stop offset="0" stopColor="#244db6" stopOpacity="0" />
+              <stop offset="1" stopColor="#244db6" stopOpacity="0.22" />
             </linearGradient>
             <linearGradient id="boe-g-beam" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0" stopColor="#244db6" stopOpacity="0.55" />
@@ -535,6 +560,19 @@ export default function BusinessOperationsEcosystem() {
               <path className="boe-seg boe-seg-b" d={ellipsePath(204, 120, CX, HUB.ground + 10)} />
             </g>
 
+            {/* ripples and a scanning sweep on the floor around the core */}
+            <g aria-hidden="true">
+              {[0, 1, 2].map((k) => (
+                <path key={`rip${k}`} className="boe-ripple" d={ellipsePath(150, 150 * ISO, CX, HUB.ground + 10)} />
+              ))}
+              <g transform={`translate(${CX} ${HUB.ground + 10}) scale(1 ${ISO})`}>
+                <g className="boe-sweep">
+                  <path d="M0,0 L260,0 A260,260 0 0 0 225.2,-130 Z" fill="url(#boe-g-sweep)" />
+                  <path d="M0,0 L260,0" className="boe-sweep-edge" />
+                </g>
+              </g>
+            </g>
+
             {/* data streams */}
             <g aria-hidden="true" fill="none">
               {MODS.map((m) => {
@@ -553,11 +591,21 @@ export default function BusinessOperationsEcosystem() {
               {MODS.map((m) =>
                 Array.from({ length: PARTICLES }, (_, k) => (
                   <g key={`${m.cap.id}-${k}`} id={`boe-pt-${m.i}-${k}`} className="boe-particle">
-                    <circle r={11} fill="url(#boe-g-halo)" />
-                    <circle r={4.2} fill="url(#boe-g-pearl)" className="boe-pearl" />
+                    <circle r={15} fill="url(#boe-g-halo)" />
+                    <circle r={5} fill="url(#boe-g-pearl)" className="boe-pearl" />
                   </g>
                 ))
               )}
+            </g>
+
+            {/* insight pulses travelling back out from the core to each area */}
+            <g aria-hidden="true">
+              {MODS.map((m) => (
+                <g key={`out-${m.cap.id}`} id={`boe-out-${m.i}`} className="boe-out">
+                  <circle r={22} fill="url(#boe-g-halo)" />
+                  <circle r={6.5} className="boe-out-core" />
+                </g>
+              ))}
             </g>
 
             {/* modules behind the core */}

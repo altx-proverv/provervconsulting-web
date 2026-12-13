@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteMotion from "@/components/SiteMotion";
 import { faqs, site } from "@/content/site";
 import HeroSection from "@/components/sections/HeroSection";
 import ProblemSection from "@/components/sections/ProblemSection";
@@ -58,6 +59,7 @@ export default function Home() {
         <BookSection />
       </main>
       <Footer />
+      <SiteMotion />
     </>
   );
 }

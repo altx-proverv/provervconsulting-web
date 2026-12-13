@@ -294,20 +294,16 @@ export const outOfScope = [
 
 export const reasons = [
   {
-    name: "Practitioner-led",
-    text: "Led by a founder with approximately 20 years of operations leadership, including roles at Google and Amazon.",
+    name: "Advisory-only alignment",
+    text: "We do not sell staffing, managed services or software, so our recommendations focus solely on making your operation leaner.",
   },
   {
-    name: "Structured methodology",
-    text: "A four-stage framework (Audit, Diagnose, Design, Advise) with a defined deliverable at every stage.",
+    name: "Focused where it matters",
+    text: "Each engagement targets the function or workflow with the greatest impact, and every solution is designed around your organization.",
   },
   {
-    name: "Defined scope",
-    text: "Scope, objectives and deliverables are agreed in writing before every engagement begins.",
-  },
-  {
-    name: "Evidence-based recommendations",
-    text: "Opportunities are sized from client data. Estimates are provided only where the evidence supports them.",
+    name: "Commercial discipline",
+    text: "A free discovery call and a scoped Audit come first. You decide whether to continue to Diagnose, Design and Advise.",
   },
 ];
 
