@@ -1,161 +1,245 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { AnimatePresence, motion } from "motion/react";
 import { capabilities } from "@/content/site";
+import { ICONS } from "./ecosystem/icons";
+import {
+  VB,
+  CX,
+  CY,
+  ISO,
+  RING,
+  TILE,
+  HUB,
+  diamondPath,
+  extrusionPath,
+  onRing,
+  arcPath,
+  ellipsePath,
+  streamPath,
+  crystalFaces,
+} from "./ecosystem/geometry";
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
-// ---------------------------------------------------------------------------
-// Geometry: 720 x 720 viewBox, hub at 360,360, ten functions at equal angles.
-// ---------------------------------------------------------------------------
-const C = 360;
-const R_NODE = 232;
-const R_HUB = 60;
-const RINGS = [104, 168, R_NODE];
+// Display labels for the ten consulting areas (names and order from the final deck).
+const LABELS: Record<string, { l1: string; l2: string; short: string }> = {
+  sales: { l1: "Sales", l2: "Operations", short: "Sales" },
+  procurement: { l1: "Procurement", l2: "Operations", short: "Procurement" },
+  "customer-success": { l1: "Customer Success", l2: "Operations", short: "Success" },
+  finance: { l1: "Finance", l2: "Operations", short: "Finance" },
+  people: { l1: "HR & Recruitment", l2: "Operations", short: "HR" },
+  reporting: { l1: "Executive Reporting", l2: "& Decision Support", short: "Reporting" },
+  delivery: { l1: "Service Delivery", l2: "Operations", short: "Delivery" },
+  marketing: { l1: "Marketing", l2: "Operations", short: "Marketing" },
+  contracts: { l1: "Contract Lifecycle", l2: "Operations", short: "Contracts" },
+  data: { l1: "Research & Data", l2: "Operations", short: "Data" },
+};
 
-type Fn = { id: string; service: string; lines: [string, string]; short: string };
+const PARTICLES = 3;
+const HUB_TOP = HUB.ground - (HUB.slabs.length - 1) * HUB.step; // top face of the glass slab
+const HUB_CENTER = { x: CX, y: HUB.ground + 6 };
 
-// Order follows the approved brief; names follow the site's approved service list.
-const FUNCTIONS: Fn[] = [
-  { id: "sales", service: "sales", lines: ["Sales", "Operations"], short: "Sales" },
-  { id: "procurement", service: "procurement", lines: ["Procurement", "Operations"], short: "Procurement" },
-  { id: "success", service: "customer-success", lines: ["Customer Success", "Operations"], short: "Cust. Success" },
-  { id: "finance", service: "finance", lines: ["Finance", "Operations"], short: "Finance" },
-  { id: "people", service: "people", lines: ["HR & Recruitment", "Operations"], short: "HR" },
-  { id: "reporting", service: "reporting", lines: ["Executive Reporting", "& Decision Support"], short: "Exec. Reporting" },
-  { id: "delivery", service: "delivery", lines: ["Service Delivery", "Operations"], short: "Delivery" },
-  { id: "marketing", service: "marketing", lines: ["Marketing", "Operations"], short: "Marketing" },
-  { id: "contracts", service: "contracts", lines: ["Contract Lifecycle", "Operations"], short: "Contracts" },
-  { id: "data", service: "data", lines: ["Research & Data", "Operations"], short: "Data" },
+const MODS = capabilities.map((cap, i) => {
+  const angle = -108 + i * 36;
+  const top = onRing(RING.rx, RING.ry, angle);
+  const footprint = { x: top.x, y: top.y + TILE.slab + TILE.base };
+  const stream = streamPath(footprint, HUB_CENTER, i % 2 === 0 ? 0.12 : -0.12);
+  return { cap, i, angle, top, stream, label: LABELS[cap.id] };
+});
+const BACK = MODS.filter((m) => m.top.y < CY).sort((a, b) => a.top.y - b.top.y);
+const FRONT = MODS.filter((m) => m.top.y >= CY).sort((a, b) => a.top.y - b.top.y);
+
+// Static background geometry (computed once).
+const GRID_LINES = (() => {
+  const out: string[] = [];
+  const s = 46;
+  for (let k = -24; k <= 24; k++) {
+    const b = CY + k * s;
+    // two families of iso lines: slope +ISO and -ISO through (CX, b)
+    out.push(`M${CX - 700},${b - 700 * ISO} L${CX + 700},${b + 700 * ISO}`);
+    out.push(`M${CX - 700},${b + 700 * ISO} L${CX + 700},${b - 700 * ISO}`);
+  }
+  return out.join(" ");
+})();
+
+const TICKS = Array.from({ length: 72 }, (_, i) => {
+  const a = i * 5;
+  const major = i % 6 === 0;
+  const p0 = onRing(458, 292, a);
+  const p1 = onRing(major ? 472 : 465, major ? 301 : 297, a);
+  return `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} L${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+}).join(" ");
+
+const PLATES = [
+  { x: 96, y: 140, w: 120, o: 0.55 },
+  { x: 906, y: 128, w: 132, o: 0.5 },
+  { x: 84, y: 612, w: 128, o: 0.45 },
+  { x: 920, y: 600, w: 116, o: 0.5 },
 ];
 
-const rad = (deg: number) => (deg * Math.PI) / 180;
-const polar = (r: number, deg: number) => ({ x: C + r * Math.cos(rad(deg)), y: C + r * Math.sin(rad(deg)) });
+const TRACES = [
+  "M150,170 L214,207 L262,179",
+  "M846,160 L790,192 L742,165",
+  "M140,580 L208,541 L258,570",
+  "M860,570 L796,533 L748,561",
+  "M40,372 L110,372 L140,355",
+  "M960,372 L890,372 L860,355",
+];
 
-const GEO = FUNCTIONS.map((f, i) => {
-  const a = -90 + i * 36;
-  const node = polar(R_NODE, a);
-  // Curved Bézier from the node into the hub, with a gentle consistent sweep.
-  const c1 = polar(R_NODE * 0.66, a + 9);
-  const c2 = polar(R_NODE * 0.38, a + 19);
-  const end = polar(R_HUB + 2, a + 24);
-  const d = `M${node.x.toFixed(1)},${node.y.toFixed(1)} C${c1.x.toFixed(1)},${c1.y.toFixed(1)} ${c2.x.toFixed(1)},${c2.y.toFixed(1)} ${end.x.toFixed(1)},${end.y.toFixed(1)}`;
-  const cos = Math.cos(rad(a));
-  const sin = Math.sin(rad(a));
-  const anchor: "start" | "middle" | "end" = cos > 0.25 ? "start" : cos < -0.25 ? "end" : "middle";
-  const label = polar(R_NODE + 22, a);
-  // Two-line label offsets: above for top nodes, below for bottom nodes, centred otherwise.
-  const ly = sin < -0.6 ? [-18, -3] : sin > 0.6 ? [14, 29] : [-4, 11];
-  const name = `${f.lines[0]} ${f.lines[1]}`.replace(" & Decision", " & Decision");
-  return { ...f, a, node, d, anchor, label, ly, name };
-});
+// Small floating data cubes for foreground/background depth.
+const CUBES = [
+  { x: 214, y: 112, s: 11, d: 0 },
+  { x: 792, y: 96, s: 9, d: 1.2 },
+  { x: 58, y: 300, s: 10, d: 0.6 },
+  { x: 950, y: 528, s: 12, d: 1.8 },
+  { x: 300, y: 650, s: 9, d: 2.4 },
+  { x: 712, y: 662, s: 10, d: 0.9 },
+];
+const cubePaths = (s: number) => {
+  const h = s * ISO;
+  return {
+    top: `M0,${-h} L${s},0 L0,${h} L${-s},0 Z`,
+    left: `M${-s},0 L0,${h} L0,${h + s} L${-s},${s} Z`,
+    right: `M${s},0 L0,${h} L0,${h + s} L${s},${s} Z`,
+  };
+};
 
-// Capability content comes from the final company deck (slides 6–9), via site.ts.
-const capFor = (serviceId: string) => capabilities.find((c) => c.id === serviceId)!;
-const nameFor = (serviceId: string) => capFor(serviceId).name;
-
-const PARTICLES = 2;
+const CRYSTAL = crystalFaces(CX, HUB_TOP, HUB.crystal.r, HUB.crystal.height, HUB.crystal.apex);
+const CRYSTAL_MID = HUB_TOP - HUB.crystal.height * 0.55;
 
 export default function BusinessOperationsEcosystem() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const figRef = useRef<HTMLDivElement>(null);
+  const modRefs = useRef<(SVGGElement | null)[]>([]);
   const [hovered, setHovered] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
-  const nodeRefs = useRef<(SVGGElement | null)[]>([]);
-  // Persistent motion can be paused by the visitor (WCAG 2.2.2); off-screen and hidden tabs pause too.
+  const [spot, setSpot] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
+  const [scopeOpen, setScopeOpen] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  // Run-state for all persistent motion: visitor pause, off-screen and hidden tab all stop it.
   const pausedRef = useRef(false);
   const visibleRef = useRef(true);
   const ambientRef = useRef<gsap.core.Animation[]>([]);
   const applyRun = useCallback(() => {
     const on = visibleRef.current && !pausedRef.current;
     ambientRef.current.forEach((t) => (on ? t.resume() : t.pause()));
+    rootRef.current?.setAttribute("data-running", on ? "true" : "false");
   }, []);
   useEffect(() => {
     pausedRef.current = paused;
     applyRun();
   }, [paused, applyRun]);
 
-  const active = hovered ?? selected;
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const set = () => setCompact(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
 
-  // --- Motion: entrance, particles, breathing hub, ambient rings, parallax ---
-  // useGSAP (official React integration) scopes selectors to the SVG and reverts everything on unmount.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const set = () => setReduced(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+
+  // Ambient spotlight: when nobody is interacting, one stream at a time lights up.
+  const spotOn = !reduced && !paused && hovered === null && selected === null;
+  useEffect(() => {
+    if (!spotOn) return;
+    let k = 0;
+    const id = window.setInterval(() => {
+      if (!visibleRef.current) return;
+      setSpot(MODS[(k * 3) % MODS.length].i);
+      k++;
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [spotOn]);
+
   useGSAP(
     () => {
-    const svg = svgRef.current;
-    const fig = figRef.current;
-    if (!svg || !fig) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    {
-      const paths = gsap.utils.toArray<SVGPathElement>(".eco-path", svg);
-      if (reduced) {
-        gsap.set(".eco-particle", { autoAlpha: 0 });
+      const svg = svgRef.current;
+      const root = rootRef.current;
+      if (!svg || !root) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(".boe-particle", { autoAlpha: 0 });
+        root.setAttribute("data-running", "false");
         return;
       }
 
-      // Entrance: hub emerges, paths draw outward-in, nodes arrive in sequence.
-      paths.forEach((p) => {
+      // ---- Entrance: environment, platform, crystal, streams, modules ----
+      const drawn = gsap.utils.toArray<SVGPathElement>(".boe-ch, .boe-core", svg);
+      drawn.forEach((p) => {
         const len = p.getTotalLength();
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
-      gsap.set(".eco-hub", { scale: 0.7, autoAlpha: 0, svgOrigin: "360 360" });
-      gsap.set(".eco-node-mark", { scale: 0, transformOrigin: "50% 50%" });
-      gsap.set([".eco-label", ".eco-ring", ".eco-grid", ".eco-glow"], { autoAlpha: 0 });
-      gsap.set(".eco-particle", { autoAlpha: 0 });
+      gsap.set(".boe-flow", { autoAlpha: 0 });
+      gsap.set(".boe-particle", { autoAlpha: 0 });
+      gsap.set(".boe-bg", { autoAlpha: 0 });
+      gsap.set(".boe-orbit", { autoAlpha: 0, scale: 0.94, svgOrigin: `${CX} ${CY}` });
+      gsap.set(".boe-slab", { autoAlpha: 0, y: 26 });
+      gsap.set(".boe-crystal", { autoAlpha: 0, y: -34 });
+      gsap.set(".boe-mod-in", { autoAlpha: 0, y: 22 });
+      gsap.set(".boe-hub-ring", { autoAlpha: 0 });
 
-      const intro = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.25 });
-      intro
-        .to(".eco-grid", { autoAlpha: 1, duration: 1.2 }, 0)
-        .to(".eco-ring", { autoAlpha: 1, duration: 1, stagger: 0.12 }, 0.1)
-        .to(".eco-glow", { autoAlpha: 1, duration: 1.4 }, 0.2)
-        .to(".eco-hub", { scale: 1, autoAlpha: 1, duration: 1 }, 0.25)
-        .to(paths, {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.15 });
+      tl.to(".boe-bg", { autoAlpha: 1, duration: 1.1 }, 0)
+        .to(".boe-orbit", { autoAlpha: 1, scale: 1, duration: 1.3, stagger: 0.08 }, 0.1)
+        .to(".boe-slab", { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0.35)
+        .to(".boe-crystal", { autoAlpha: 1, y: 0, duration: 1.1, ease: "power2.out" }, 0.7)
+        .to(".boe-hub-ring", { autoAlpha: 1, duration: 0.8, stagger: 0.1 }, 1.0)
+        .to(".boe-mod-in", { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "back.out(1.6)" }, 0.8)
+        .to(drawn, {
           strokeDashoffset: 0,
-          duration: 1.1,
-          stagger: 0.06,
+          duration: 1.2,
+          stagger: 0.03,
           ease: "power2.inOut",
-          onComplete: () => gsap.set(paths, { clearProps: "strokeDasharray,strokeDashoffset" }),
-        }, 0.55)
-        .to(".eco-node-mark", { scale: 1, duration: 0.55, stagger: 0.06, ease: "back.out(2.2)" }, 0.7)
-        .to(".eco-label", { autoAlpha: 1, duration: 0.6, stagger: 0.05 }, 0.9);
+          onComplete: () => gsap.set(drawn, { clearProps: "strokeDasharray,strokeDashoffset" }),
+        }, 1.1)
+        .to(".boe-flow", { autoAlpha: 1, duration: 0.8 }, 2.1);
 
-      // Particles travel from each function into the hub. 2.5–4.5s, staggered.
-      const loops: gsap.core.Timeline[] = [];
-      GEO.forEach((_, i) => {
+      // ---- Data particles travel from each module into the core (2.5–4.5s, staggered) ----
+      const loops: gsap.core.Animation[] = [];
+      MODS.forEach((m) => {
         for (let k = 0; k < PARTICLES; k++) {
-          const dot = svg.querySelector(`#eco-p-${i}-${k}`);
-          if (!dot) continue;
-          const dur = 2.5 + (((i * 37 + k * 53) % 100) / 100) * 2;
-          const tl = gsap.timeline({ repeat: -1, delay: 1.8 + (i % 5) * 0.31 + k * (dur / 2) });
-          tl.set(dot, { autoAlpha: 0 })
-            .to(dot, { motionPath: { path: `#eco-path-${i}`, start: 0, end: 1 }, duration: dur, ease: "power1.in" }, 0)
-            .to(dot, { autoAlpha: 1, duration: 0.35 }, 0)
-            .to(dot, { autoAlpha: 0, duration: 0.35 }, dur - 0.35);
-          loops.push(tl);
+          const el = svg.querySelector(`#boe-pt-${m.i}-${k}`);
+          if (!el) continue;
+          const dur = 2.5 + (((m.i * 41 + k * 29) % 100) / 100) * 2;
+          const p = gsap.timeline({ repeat: -1, delay: 2 + (m.i % 5) * 0.27 + k * (dur / PARTICLES) });
+          p.set(el, { autoAlpha: 0 })
+            .to(el, { motionPath: { path: `#boe-s-${m.i}`, start: 0, end: 1 }, duration: dur, ease: "power1.inOut" }, 0)
+            .to(el, { autoAlpha: 1, duration: 0.4 }, 0)
+            .to(el, { autoAlpha: 0, duration: 0.45 }, dur - 0.45);
+          loops.push(p);
         }
       });
 
-      // Hub breathes on a four-second cycle; inner technical ring turns very slowly.
-      const breathe = gsap.to(".eco-hub-pulse", {
-        scale: 1.06,
-        opacity: 0.55,
-        duration: 2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        svgOrigin: "360 360",
-      });
-      const glow = gsap.to(".eco-glow", { scale: 1.08, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut", svgOrigin: "360 360", delay: 1.6 });
-      const spin = gsap.to(".eco-ring-ticks", { rotation: 360, duration: 140, repeat: -1, ease: "none", svgOrigin: "360 360" });
-      const spin2 = gsap.to(".eco-ring-mid", { rotation: -360, duration: 220, repeat: -1, ease: "none", svgOrigin: "360 360" });
-      ambientRef.current = [breathe, glow, spin, spin2, ...loops];
+      // ---- Intelligence core: breathing glow, floating crystal, rotating segmented rings ----
+      loops.push(
+        gsap.to(".boe-core-glow", { scale: 1.12, opacity: 0.75, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut", svgOrigin: `${CX} ${CRYSTAL_MID}` }),
+        gsap.to(".boe-crystal-float", { y: -5, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut" }),
+        gsap.to(".boe-seg-a", { strokeDashoffset: -600, duration: 26, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-b", { strokeDashoffset: 480, duration: 20, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-c", { strokeDashoffset: -900, duration: 60, repeat: -1, ease: "none" }),
+        gsap.to(".boe-seg-d", { strokeDashoffset: 1100, duration: 90, repeat: -1, ease: "none" }),
+        gsap.to(".boe-plate", { y: -6, duration: 4, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.9 }),
+        gsap.to(".boe-cube", { y: -8, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: 0.5 })
+      );
+      ambientRef.current = loops;
       applyRun();
 
-      // Pause everything when off screen or the tab is hidden.
+      // ---- Visibility: stop when off screen or the tab is hidden ----
       const io = new IntersectionObserver(([e]) => {
         visibleRef.current = e.isIntersecting && !document.hidden;
         applyRun();
@@ -167,48 +251,48 @@ export default function BusinessOperationsEcosystem() {
       };
       document.addEventListener("visibilitychange", onVis);
 
-      // Subtle pointer parallax, max 8px, fine pointers only.
-      let offMove = () => {};
+      // ---- Depth parallax: background and foreground move in opposite directions (max 8px) ----
+      let off = () => {};
       if (window.matchMedia("(pointer: fine)").matches) {
-        const qx = gsap.quickTo(".eco-parallax", "x", { duration: 0.8, ease: "power3.out" });
-        const qy = gsap.quickTo(".eco-parallax", "y", { duration: 0.8, ease: "power3.out" });
-        const gx = gsap.quickTo(".eco-grid", "x", { duration: 1.2, ease: "power3.out" });
-        const gy = gsap.quickTo(".eco-grid", "y", { duration: 1.2, ease: "power3.out" });
-        const onMove = (ev: PointerEvent) => {
-          const r = fig.getBoundingClientRect();
-          const nx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2);
-          const ny = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
-          const cx = Math.max(-1, Math.min(1, nx));
-          const cy = Math.max(-1, Math.min(1, ny));
-          qx(cx * 8);
-          qy(cy * 8);
-          gx(cx * -4);
-          gy(cy * -4);
+        const fx = gsap.quickTo(".boe-fg", "x", { duration: 0.9, ease: "power3.out" });
+        const fy = gsap.quickTo(".boe-fg", "y", { duration: 0.9, ease: "power3.out" });
+        const bx = gsap.quickTo(".boe-bgp", "x", { duration: 1.2, ease: "power3.out" });
+        const by = gsap.quickTo(".boe-bgp", "y", { duration: 1.2, ease: "power3.out" });
+        const stage = svg.parentElement!;
+        const move = (ev: PointerEvent) => {
+          const r = stage.getBoundingClientRect();
+          const nx = Math.max(-1, Math.min(1, (ev.clientX - r.left - r.width / 2) / (r.width / 2)));
+          const ny = Math.max(-1, Math.min(1, (ev.clientY - r.top - r.height / 2) / (r.height / 2)));
+          fx(nx * 8);
+          fy(ny * 6);
+          bx(nx * -5);
+          by(ny * -4);
         };
-        const onLeave = () => {
-          qx(0); qy(0); gx(0); gy(0);
+        const leave = () => {
+          fx(0); fy(0); bx(0); by(0);
         };
-        fig.addEventListener("pointermove", onMove);
-        fig.addEventListener("pointerleave", onLeave);
-        offMove = () => {
-          fig.removeEventListener("pointermove", onMove);
-          fig.removeEventListener("pointerleave", onLeave);
+        stage.addEventListener("pointermove", move);
+        stage.addEventListener("pointerleave", leave);
+        off = () => {
+          stage.removeEventListener("pointermove", move);
+          stage.removeEventListener("pointerleave", leave);
         };
       }
 
       return () => {
         io.disconnect();
         document.removeEventListener("visibilitychange", onVis);
-        offMove();
+        off();
       };
-    }
     },
-    { scope: svgRef, dependencies: [applyRun] }
+    { scope: rootRef, dependencies: [applyRun] }
   );
 
-  // --- Selection and keyboard ---
-  const select = useCallback((i: number | null) => setSelected((cur) => (cur === i ? null : i)), []);
-
+  // ---- Selection and keyboard ----
+  const select = useCallback((i: number) => {
+    setSelected((cur) => (cur === i ? null : i));
+    setScopeOpen(false);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
@@ -216,176 +300,384 @@ export default function BusinessOperationsEcosystem() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  const onNodeKey = (e: React.KeyboardEvent, i: number) => {
+  const onModKey = (e: React.KeyboardEvent, i: number) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       select(i);
     } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
-      nodeRefs.current[(i + 1) % GEO.length]?.focus();
+      modRefs.current[(i + 1) % MODS.length]?.focus();
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
-      nodeRefs.current[(i + GEO.length - 1) % GEO.length]?.focus();
+      modRefs.current[(i + MODS.length - 1) % MODS.length]?.focus();
     }
   };
 
-  const sel = selected !== null ? GEO[selected] : null;
+  const active = hovered ?? selected;
+  const sel = selected !== null ? MODS[selected] : null;
+
+  const renderModule = (m: (typeof MODS)[number]) => {
+    const on = active === m.i;
+    const isSel = selected === m.i;
+    const isSpot = spotOn && spot === m.i;
+    const { w, h, r, slab, base } = TILE;
+    return (
+      <g key={m.cap.id} transform={`translate(${m.top.x.toFixed(1)} ${m.top.y.toFixed(1)})`}>
+        <g className="boe-mod-in">
+          <g
+            ref={(el) => {
+              modRefs.current[m.i] = el;
+            }}
+            className={`boe-mod${on ? " is-on" : ""}${isSel ? " is-sel" : ""}${isSpot ? " is-spot" : ""}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isSel}
+            aria-label={`${m.cap.name}: ${m.cap.summary}`}
+            onPointerEnter={() => setHovered(m.i)}
+            onPointerLeave={() => setHovered(null)}
+            onFocus={() => setHovered(m.i)}
+            onBlur={() => setHovered(null)}
+            onClick={() => select(m.i)}
+            onKeyDown={(e) => onModKey(e, m.i)}
+          >
+            <ellipse className="boe-mod-shadow" cx={0} cy={slab + base + 8} rx={w * 1.02} ry={h * 0.95} />
+            <ellipse className="boe-mod-halo" cx={0} cy={slab + base + 4} rx={w * 1.5} ry={h * 1.45} />
+            <g className="boe-mod-body">
+              <path className="boe-mod-base" d={extrusionPath(w, h, r, base)} transform={`translate(0 ${slab})`} />
+              <path className="boe-mod-slab" d={extrusionPath(w, h, r, slab)} />
+              <path className="boe-mod-top" d={diamondPath(w, h, r)} />
+              <path className="boe-mod-top-on" d={diamondPath(w, h, r)} />
+              <path className="boe-mod-rim" d={diamondPath(w - 11, h - 6.3, r * 0.7)} />
+              <g className="boe-mod-icon" transform="translate(-15 -16.5) scale(1.25)">
+                {ICONS[m.cap.id]}
+              </g>
+            </g>
+            <g className="boe-mod-label" transform={`translate(0 ${h + slab + base + 24})`}>
+              <text className="boe-l1" textAnchor="middle">{m.label.l1}</text>
+              <text className="boe-l2" textAnchor="middle" y={16}>
+                {m.cap.num} · {m.label.l2}
+              </text>
+              <text className="boe-ls" textAnchor="middle" y={6}>{m.label.short}</text>
+            </g>
+            <path className="boe-mod-hit" d={diamondPath(w + 12, h + 22, 6, 18)} />
+          </g>
+        </g>
+      </g>
+    );
+  };
+
+  const hubSlabs = useMemo(
+    () =>
+      HUB.slabs.map((s, k) => {
+        const y = HUB.ground - k * HUB.step;
+        const h = s.w * ISO;
+        return (
+          <g key={k} transform={`translate(${CX} ${y})`}>
+          <g className={`boe-slab boe-slab-${s.tone}`}>
+            <path className="boe-slab-side" d={extrusionPath(s.w, h, 16, s.depth)} />
+            <path className="boe-slab-top" d={diamondPath(s.w, h, 16)} />
+            {s.tone === "base" && (
+              <>
+                <path className="boe-slab-mark" d={diamondPath(s.w - 14, h - 8, 12)} />
+                <path className="boe-slab-edge" d={`M${-s.w + 6},${3} L0,${h + 3} L${s.w - 6},${3}`} />
+              </>
+            )}
+            {s.tone === "glass" && <path className="boe-slab-shine" d={diamondPath(s.w - 18, h - 10, 10)} />}
+          </g>
+          </g>
+        );
+      }),
+    []
+  );
 
   return (
-    <div className="eco" ref={figRef} data-active={active !== null ? "true" : "false"}>
-      <svg
-        ref={svgRef}
-        className="eco-svg"
-        viewBox="0 0 720 720"
-        role="group"
-        aria-label="Business operations ecosystem: ten business functions connected to ProVerv operations. Select a function to learn more."
-      >
-        <defs>
-          <radialGradient id="eco-glow-g" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#244db6" stopOpacity="0.16" />
-            <stop offset="55%" stopColor="#244db6" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#244db6" stopOpacity="0" />
-          </radialGradient>
-          <pattern id="eco-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="9" cy="9" r="1" fill="#15151b" fillOpacity="0.1" />
-          </pattern>
-          <radialGradient id="eco-fade" cx="50%" cy="50%" r="50%">
-            <stop offset="35%" stopColor="#fff" stopOpacity="1" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-          </radialGradient>
-          <mask id="eco-mask">
-            <rect width="720" height="720" fill="url(#eco-fade)" />
-          </mask>
-        </defs>
-
-        <g className="eco-grid" aria-hidden="true">
-          <rect x="-20" y="-20" width="760" height="760" fill="url(#eco-dots)" mask="url(#eco-mask)" />
-        </g>
-
-        <g className="eco-parallax">
-          <circle className="eco-glow" cx={C} cy={C} r={190} fill="url(#eco-glow-g)" aria-hidden="true" />
-
-          {/* Orbital rings */}
-          <g aria-hidden="true">
-            <circle className="eco-ring eco-ring-ticks" cx={C} cy={C} r={RINGS[0]} />
-            <circle className="eco-ring eco-ring-mid" cx={C} cy={C} r={RINGS[1]} />
-            <circle className="eco-ring eco-ring-outer" cx={C} cy={C} r={RINGS[2]} />
-          </g>
-
-          {/* Connections */}
-          <g fill="none" aria-hidden="true">
-            {GEO.map((g, i) => (
-              <path
-                key={g.id}
-                id={`eco-path-${i}`}
-                className={`eco-path${active === i ? " is-on" : ""}`}
-                d={g.d}
-              />
-            ))}
-          </g>
-
-          {/* Particles */}
-          <g aria-hidden="true">
-            {GEO.map((g, i) =>
-              Array.from({ length: PARTICLES }, (_, k) => (
-                <g key={`${g.id}-${k}`} id={`eco-p-${i}-${k}`} className="eco-particle">
-                  <circle className="eco-particle-halo" r={8} />
-                  <circle className="eco-particle-core" r={3} />
-                </g>
-              ))
-            )}
-          </g>
-
-          {/* Hub */}
-          <g className="eco-hub" aria-hidden="true">
-            <circle className="eco-hub-pulse" cx={C} cy={C} r={R_HUB + 10} />
-            <circle className="eco-hub-disc" cx={C} cy={C} r={R_HUB} />
-            <text className="eco-hub-t1" x={C} y={C - 2} textAnchor="middle">PROVERV</text>
-            <text className="eco-hub-t2" x={C} y={C + 15} textAnchor="middle">OPERATIONS</text>
-          </g>
-
-          {/* Function nodes */}
-          {GEO.map((g, i) => {
-            const on = active === i;
-            const isSel = selected === i;
-            return (
-              <g
-                key={g.id}
-                ref={(el) => {
-                  nodeRefs.current[i] = el;
-                }}
-                className={`eco-node${on ? " is-on" : ""}${isSel ? " is-selected" : ""}`}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSel}
-                aria-label={nameFor(g.service)}
-                onPointerEnter={() => setHovered(i)}
-                onPointerLeave={() => setHovered(null)}
-                onFocus={() => setHovered(i)}
-                onBlur={() => setHovered(null)}
-                onClick={() => select(i)}
-                onKeyDown={(e) => onNodeKey(e, i)}
-              >
-                {/* generous invisible hit area */}
-                <circle className="eco-hit" cx={g.node.x} cy={g.node.y} r={24} />
-                <g className="eco-node-mark" transform={`translate(${g.node.x} ${g.node.y})`}>
-                  <circle className="eco-node-halo" r={20} />
-                  <circle className="eco-node-ring" r={11} />
-                  <circle className="eco-node-core" r={4.5} />
-                </g>
-                <text className="eco-label eco-label-full" x={g.label.x} y={g.label.y} textAnchor={g.anchor}>
-                  <tspan x={g.label.x} dy={g.ly[0]} className="eco-l1">{g.lines[0]}</tspan>
-                  <tspan x={g.label.x} y={g.label.y + g.ly[1]} className="eco-l2">{g.lines[1]}</tspan>
-                </text>
-                <text className="eco-label eco-label-short" x={g.label.x} y={g.label.y + (g.ly[0] + g.ly[1]) / 2 + 4} textAnchor={g.anchor}>
-                  {g.short}
-                </text>
-              </g>
-            );
-          })}
-        </g>
-      </svg>
-
-      <div className="eco-controls">
-        <p className={`eco-hint${sel ? " is-hidden" : ""}`}>Select a function to explore</p>
-        <button
-          type="button"
-          className="eco-pause"
-          aria-pressed={paused}
-          onClick={() => setPaused((p) => !p)}
+    <div className="boe" ref={rootRef} data-running="true">
+      <div className="boe-stage">
+        <svg
+          ref={svgRef}
+          className="boe-svg"
+          viewBox={compact ? "62 92 876 612" : `${VB.x} ${VB.y} ${VB.w} ${VB.h}`}
+          role="group"
+          aria-label="ProVerv business operations engine: ten consulting areas connected to a central operations core. Select an area to see what we assess and deliver."
         >
-          <span aria-hidden="true" className={`eco-pause-icon${paused ? " is-paused" : ""}`} />
+          <defs>
+            <linearGradient id="boe-g-top" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#eef2fb" />
+            </linearGradient>
+            <linearGradient id="boe-g-top-on" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#4a70d6" />
+              <stop offset="1" stopColor="#244db6" />
+            </linearGradient>
+            <linearGradient id="boe-g-slab" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#f6f8fd" />
+              <stop offset="0.5" stopColor="#e9eef8" />
+              <stop offset="1" stopColor="#d5ddf0" />
+            </linearGradient>
+            <linearGradient id="boe-g-base" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#3f67d1" />
+              <stop offset="0.55" stopColor="#244db6" />
+              <stop offset="1" stopColor="#1b3b8f" />
+            </linearGradient>
+            <linearGradient id="boe-g-beam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stopColor="#244db6" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#244db6" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="boe-g-glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#c9d6f3" stopOpacity="0.8" />
+            </linearGradient>
+            <linearGradient id="boe-g-cr-a" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#7d98e0" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#244db6" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="boe-g-cr-b" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#b9c9f0" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#4a70d6" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="boe-g-cr-c" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#e6ecfa" stopOpacity="0.98" />
+              <stop offset="1" stopColor="#8aa3e4" stopOpacity="0.95" />
+            </linearGradient>
+            <radialGradient id="boe-g-core" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="0.25" stopColor="#dbe4fa" stopOpacity="0.9" />
+              <stop offset="0.6" stopColor="#244db6" stopOpacity="0.25" />
+              <stop offset="1" stopColor="#244db6" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="boe-g-floor" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="#244db6" stopOpacity="0.16" />
+              <stop offset="0.55" stopColor="#244db6" stopOpacity="0.05" />
+              <stop offset="1" stopColor="#244db6" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="boe-g-halo" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="#244db6" stopOpacity="0.42" />
+              <stop offset="1" stopColor="#244db6" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="boe-g-pearl" cx="0.38" cy="0.35" r="0.7">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.6" stopColor="#e9eefb" />
+              <stop offset="1" stopColor="#a9bcec" />
+            </radialGradient>
+            <radialGradient id="boe-g-fade" cx="0.5" cy="0.52" r="0.55">
+              <stop offset="0.25" stopColor="#fff" stopOpacity="1" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <mask id="boe-m-fade">
+              <rect x={VB.x - 40} y={VB.y - 40} width={VB.w + 80} height={VB.h + 80} fill="url(#boe-g-fade)" />
+            </mask>
+            <pattern id="boe-p-dots" width="23" height="13.3" patternUnits="userSpaceOnUse">
+              <circle cx="11.5" cy="6.65" r="1" fill="#244db6" fillOpacity="0.22" />
+            </pattern>
+            <filter id="boe-f-soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+            <filter id="boe-f-blur" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+          </defs>
+
+          {/* ===== Background environment ===== */}
+          <g className="boe-bgp">
+            <g className="boe-bg" aria-hidden="true">
+              <ellipse cx={CX} cy={HUB.ground} rx={430} ry={260} fill="url(#boe-g-floor)" />
+              <g mask="url(#boe-m-fade)">
+                <path className="boe-grid" d={GRID_LINES} />
+                <rect x={VB.x} y={VB.y} width={VB.w} height={VB.h} fill="url(#boe-p-dots)" />
+              </g>
+              {PLATES.map((p, k) => (
+                <g key={k} transform={`translate(${p.x} ${p.y})`} opacity={p.o}>
+                  <g className="boe-plate">
+                    <path className="boe-plate-side" d={extrusionPath(p.w, p.w * ISO, 14, 5)} />
+                    <path className="boe-plate-top" d={diamondPath(p.w, p.w * ISO, 14)} />
+                    <path className="boe-plate-line" d={diamondPath(p.w - 16, p.w * ISO - 9, 10)} />
+                  </g>
+                </g>
+              ))}
+              {CUBES.map((c, k) => {
+                const cp = cubePaths(c.s);
+                return (
+                  <g key={`cube${k}`} transform={`translate(${c.x} ${c.y})`}>
+                    <g className="boe-cube" style={{ ["--d" as string]: `${c.d}s` }}>
+                      <path className="boe-cube-l" d={cp.left} />
+                      <path className="boe-cube-r" d={cp.right} />
+                      <path className="boe-cube-t" d={cp.top} />
+                    </g>
+                  </g>
+                );
+              })}
+              <g className="boe-traces">
+                {TRACES.map((d, k) => (
+                  <path key={k} d={d} />
+                ))}
+                {TRACES.map((d, k) => {
+                  const end = d.trim().split(" ").pop()!.replace("L", "").split(",").map(Number);
+                  return <circle key={`n${k}`} cx={end[0]} cy={end[1]} r={3.4} fill="url(#boe-g-pearl)" />;
+                })}
+              </g>
+            </g>
+            <g className="boe-orbit" aria-hidden="true">
+              <path className="boe-orbit-line" d={ellipsePath(458, 292)} />
+              <path className="boe-ticks" d={TICKS} />
+              <path className="boe-seg boe-seg-d" d={ellipsePath(492, 314)} />
+            </g>
+            <g className="boe-orbit" aria-hidden="true">
+              <path className="boe-orbit-line is-soft" d={ellipsePath(300, 190)} />
+              <path className="boe-seg boe-seg-c" d={ellipsePath(240, 150)} />
+            </g>
+          </g>
+
+          {/* ===== Foreground: streams, modules, intelligence core ===== */}
+          <g className="boe-fg">
+            {/* ground rings around the core */}
+            <g className="boe-orbit" aria-hidden="true">
+              <path className="boe-seg boe-seg-a" d={ellipsePath(172, 100, CX, HUB.ground + 10)} />
+              <path className="boe-seg boe-seg-b" d={ellipsePath(204, 120, CX, HUB.ground + 10)} />
+            </g>
+
+            {/* data streams */}
+            <g aria-hidden="true" fill="none">
+              {MODS.map((m) => {
+                const on = active === m.i;
+                const isSpot = spotOn && spot === m.i;
+                return (
+                  <g key={m.cap.id} className={`boe-stream${on ? " is-on" : ""}${isSpot ? " is-spot" : ""}`}>
+                    <path className="boe-ch" d={m.stream} />
+                    <path className="boe-flow" d={m.stream} />
+                    <path id={`boe-s-${m.i}`} className="boe-core" d={m.stream} />
+                  </g>
+                );
+              })}
+            </g>
+            <g aria-hidden="true">
+              {MODS.map((m) =>
+                Array.from({ length: PARTICLES }, (_, k) => (
+                  <g key={`${m.cap.id}-${k}`} id={`boe-pt-${m.i}-${k}`} className="boe-particle">
+                    <circle r={11} fill="url(#boe-g-halo)" />
+                    <circle r={4.2} fill="url(#boe-g-pearl)" className="boe-pearl" />
+                  </g>
+                ))
+              )}
+            </g>
+
+            {/* modules behind the core */}
+            {BACK.map(renderModule)}
+
+            {/* the intelligence core */}
+            <g className="boe-hub" aria-hidden="true">
+              <ellipse cx={CX} cy={HUB.ground + 40} rx={150} ry={62} fill="#15151b" opacity={0.1} filter="url(#boe-f-blur)" />
+              <ellipse cx={CX} cy={HUB.ground} rx={250} ry={140} fill="url(#boe-g-floor)" />
+              {hubSlabs}
+              <g className="boe-crystal">
+                <g className="boe-crystal-float">
+                  {/* rear halves of the floating segmented rings */}
+                  <path className="boe-hub-ring boe-seg boe-seg-a is-back" d={arcPath(118, 118 * ISO, 180, 360, CX, CRYSTAL_MID)} />
+                  <path className="boe-hub-ring boe-seg boe-seg-b is-back" d={arcPath(90, 90 * ISO, 180, 360, CX, CRYSTAL_MID - 42)} />
+                  <rect className="boe-beam" x={CX - 16} y={CRYSTAL.tip.y - 110} width={32} height={118} fill="url(#boe-g-beam)" opacity={0.18} />
+                  <rect className="boe-beam" x={CX - 1.2} y={CRYSTAL.tip.y - 96} width={2.4} height={100} fill="url(#boe-g-beam)" />
+                  <ellipse className="boe-core-glow" cx={CX} cy={CRYSTAL_MID} rx={112} ry={112} fill="url(#boe-g-core)" />
+                  {CRYSTAL.caps.map((f) => (
+                    <polygon key={f.key} points={f.points} className={`boe-cr-face boe-cr-cap-${f.i}`} />
+                  ))}
+                  {CRYSTAL.sides.map((f) => (
+                    <polygon key={f.key} points={f.points} className={`boe-cr-face boe-cr-side-${f.i}`} />
+                  ))}
+                  <path
+                    className="boe-cr-lines"
+                    d={`M${CX},${CRYSTAL.tip.y + 8} L${CX},${HUB_TOP + HUB.crystal.r * ISO - 4} M${CX - 18},${HUB_TOP - 20} L${CX - 6},${HUB_TOP - 34} L${CX - 6},${HUB_TOP - 52} M${CX + 20},${HUB_TOP - 14} L${CX + 8},${HUB_TOP - 28}`}
+                  />
+                  <circle cx={CX} cy={CRYSTAL_MID - 6} r={5} className="boe-cr-spark" />
+                  {/* front halves */}
+                  <path className="boe-hub-ring boe-seg boe-seg-a" d={arcPath(118, 118 * ISO, 0, 180, CX, CRYSTAL_MID)} />
+                  <path className="boe-hub-ring boe-seg boe-seg-b" d={arcPath(90, 90 * ISO, 0, 180, CX, CRYSTAL_MID - 42)} />
+                </g>
+              </g>
+              <g transform={`translate(${CX} ${HUB.ground + HUB.slabs[0].w * ISO + HUB.slabs[0].depth + 24})`}>
+                <g className="boe-slab">
+                  <rect className="boe-plate-tag" x={-82} y={-14} width={164} height={28} rx={14} />
+                  <text className="boe-hub-label" textAnchor="middle" y={4.5}>
+                    PROVERV · OPERATIONS
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            {/* modules in front of the core */}
+            {FRONT.map(renderModule)}
+          </g>
+        </svg>
+
+        <button type="button" className="boe-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+          <span aria-hidden="true" className={`boe-pause-icon${paused ? " is-paused" : ""}`} />
           {paused ? "Play animation" : "Pause animation"}
         </button>
       </div>
 
-      {/* Capability panel: opens from the hub */}
-      <div className="eco-panel-slot" aria-live="polite">
-        <AnimatePresence mode="wait">
+      {/* ===== Contextual information, outside the graphic ===== */}
+      <div className="boe-panel" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
           {sel ? (
             <motion.div
-              key={sel.id}
-              className="eco-panel"
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              key={sel.cap.id}
+              className="boe-panel-in"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="eco-panel-k">{capFor(sel.service).num} / 10</p>
-              <p className="eco-panel-t">{nameFor(sel.service)}</p>
-              <p className="eco-panel-d">{capFor(sel.service).summary}</p>
-              <p className="eco-panel-x">
-                <span>Delivers</span> {capFor(sel.service).delivers}
-              </p>
-              <div className="eco-panel-a">
-                <a href="#services" className="link">Explore our functions</a>
-                <button type="button" className="eco-close" onClick={() => setSelected(null)} aria-label="Close function details">
-                  Close
-                </button>
+              <div className="boe-panel-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">{ICONS[sel.cap.id]}</svg>
               </div>
+              <div className="boe-panel-main">
+                <p className="boe-panel-k">Consulting area {sel.cap.num} / 10</p>
+                <h3 className="boe-panel-t">{sel.cap.name}</h3>
+                <p className="boe-panel-d">{sel.cap.summary}</p>
+              </div>
+              <div className="boe-panel-del">
+                <p className="boe-panel-k">Consulting deliverable</p>
+                <p className="boe-panel-dv">{sel.cap.delivers}</p>
+                <div className="boe-panel-act">
+                  <button type="button" className="boe-scope" aria-expanded={scopeOpen} onClick={() => setScopeOpen((v) => !v)}>
+                    {scopeOpen ? "Hide audit scope" : "Show audit scope"}
+                  </button>
+                  <a href="#services" className="link">View consulting area</a>
+                </div>
+              </div>
+              <AnimatePresence initial={false}>
+                {scopeOpen && (
+                  <motion.dl
+                    key="scope"
+                    className="boe-panel-scope"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <div>
+                      <dt>We assess</dt>
+                      <dd>{sel.cap.assesses}</dd>
+                    </div>
+                    <div>
+                      <dt>The Audit covers</dt>
+                      <dd>{sel.cap.audits}</dd>
+                    </div>
+                  </motion.dl>
+                )}
+              </AnimatePresence>
             </motion.div>
-          ) : null}
+          ) : (
+            <motion.div
+              key="idle"
+              className="boe-panel-idle"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <p className="boe-panel-t">Ten consulting areas. One connected operation.</p>
+              <p className="boe-panel-d">Select an area to see what we assess and what we deliver.</p>
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
     </div>

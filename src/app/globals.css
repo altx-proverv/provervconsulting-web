@@ -1409,3 +1409,190 @@ a {
     .eco-panel-x { display: none; }
   }
 }
+
+/* ================= Business Operations Intelligence Engine (boe) ================= */
+.boe { position: relative; container-type: inline-size; }
+.boe-stage { position: relative; }
+.boe-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Environment */
+.boe-grid { stroke: rgba(36, 77, 182, 0.07); stroke-width: 1; fill: none; }
+.boe-plate-top { fill: rgba(255, 255, 255, 0.7); stroke: rgba(36, 77, 182, 0.16); stroke-width: 1; }
+.boe-plate-side { fill: rgba(36, 77, 182, 0.1); }
+.boe-plate-line { fill: none; stroke: rgba(36, 77, 182, 0.12); stroke-dasharray: 2 5; }
+.boe-cube-t { fill: #ffffff; stroke: rgba(36, 77, 182, 0.25); stroke-width: 0.8; }
+.boe-cube-l { fill: #dfe6f6; }
+.boe-cube-r { fill: #9fb3e6; }
+.boe-traces path { fill: none; stroke: rgba(36, 77, 182, 0.22); stroke-width: 1.2; }
+.boe-orbit-line { fill: none; stroke: rgba(36, 77, 182, 0.16); stroke-width: 1; }
+.boe-orbit-line.is-soft { stroke: rgba(36, 77, 182, 0.1); stroke-dasharray: 1 6; }
+.boe-ticks { stroke: rgba(36, 77, 182, 0.28); stroke-width: 1; }
+.boe-seg { fill: none; stroke: rgba(36, 77, 182, 0.35); stroke-linecap: round; }
+.boe-seg-a { stroke-width: 3; stroke-dasharray: 70 18 8 18; stroke: rgba(36, 77, 182, 0.55); }
+.boe-seg-b { stroke-width: 1.4; stroke-dasharray: 3 9; stroke: rgba(36, 77, 182, 0.5); }
+.boe-seg-c { stroke-width: 1.2; stroke-dasharray: 120 40 6 40; stroke: rgba(36, 77, 182, 0.22); }
+.boe-seg-d { stroke-width: 1; stroke-dasharray: 220 60 10 60; stroke: rgba(36, 77, 182, 0.16); }
+.boe-hub-ring.is-back { opacity: 0.45; }
+
+/* Data streams: energy channel, flowing light, core path */
+.boe-ch { stroke: rgba(36, 77, 182, 0.08); stroke-width: 18; stroke-linecap: round; transition: stroke 300ms ease, stroke-width 300ms ease; }
+.boe-flow {
+  stroke: #9db1e6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 26 20;
+  opacity: 0.75;
+  animation: boe-flow 2.4s linear infinite;
+  transition: stroke 300ms ease, stroke-width 300ms ease, opacity 300ms ease;
+}
+.boe-core { stroke: rgba(36, 77, 182, 0.42); stroke-width: 1.2; transition: stroke 300ms ease, stroke-width 300ms ease; }
+@keyframes boe-flow { to { stroke-dashoffset: -46; } }
+.boe[data-running="false"] .boe-flow { animation-play-state: paused; }
+.boe-stream.is-spot .boe-ch { stroke: rgba(36, 77, 182, 0.13); }
+.boe-stream.is-spot .boe-flow { stroke: #6d8bdc; opacity: 0.95; }
+.boe-stream.is-on .boe-ch { stroke: rgba(36, 77, 182, 0.18); stroke-width: 22; }
+.boe-stream.is-on .boe-flow { stroke: var(--blue); stroke-width: 4; opacity: 1; animation-duration: 1.1s; }
+.boe-stream.is-on .boe-core { stroke: var(--blue); stroke-width: 2; }
+.boe-pearl { stroke: rgba(36, 77, 182, 0.35); stroke-width: 0.6; }
+
+/* Intelligence core */
+.boe-slab-base .boe-slab-side { fill: url(#boe-g-base); }
+.boe-slab-base .boe-slab-top { fill: url(#boe-g-top); stroke: rgba(36, 77, 182, 0.25); stroke-width: 1; }
+.boe-slab-mark { fill: none; stroke: rgba(36, 77, 182, 0.3); stroke-width: 1; stroke-dasharray: 2 6; }
+.boe-slab-edge { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.2; }
+.boe-slab-mid .boe-slab-side { fill: url(#boe-g-slab); }
+.boe-slab-mid .boe-slab-top { fill: url(#boe-g-top); stroke: rgba(255, 255, 255, 1); stroke-width: 1.4; }
+.boe-slab-glass .boe-slab-side { fill: rgba(36, 77, 182, 0.28); }
+.boe-slab-glass .boe-slab-top { fill: url(#boe-g-glass); stroke: rgba(36, 77, 182, 0.35); stroke-width: 1; }
+.boe-slab-shine { fill: none; stroke: rgba(36, 77, 182, 0.25); stroke-width: 1; }
+.boe-cr-face { stroke: rgba(255, 255, 255, 0.85); stroke-width: 1; stroke-linejoin: round; }
+.boe-cr-side-5, .boe-cr-cap-5 { fill: url(#boe-g-cr-c); }
+.boe-cr-side-0, .boe-cr-cap-0 { fill: url(#boe-g-cr-b); }
+.boe-cr-side-1, .boe-cr-cap-1 { fill: url(#boe-g-cr-a); }
+.boe-cr-side-2, .boe-cr-cap-2 { fill: url(#boe-g-cr-b); }
+.boe-cr-cap-3, .boe-cr-cap-4 { fill: url(#boe-g-cr-c); }
+.boe-cr-lines { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.2; stroke-linecap: round; }
+.boe-cr-spark { fill: #fff; }
+.boe-plate-tag { fill: var(--paper); stroke: rgba(36, 77, 182, 0.22); stroke-width: 1; }
+.boe-hub-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; fill: var(--blue); }
+
+/* Functional modules */
+.boe-mod { cursor: pointer; outline: none; }
+.boe-mod-hit { fill: transparent; }
+.boe-mod-shadow { fill: #15151b; opacity: 0.1; filter: url(#boe-f-soft); }
+.boe-mod-halo { fill: url(#boe-g-halo); opacity: 0; transition: opacity 300ms ease; }
+.boe-mod-body { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.boe-mod-base { fill: url(#boe-g-base); }
+.boe-mod-slab { fill: url(#boe-g-slab); }
+.boe-mod-top { fill: url(#boe-g-top); stroke: #ffffff; stroke-width: 1.5; }
+.boe-mod-top-on { fill: url(#boe-g-top-on); opacity: 0; transition: opacity 300ms ease; }
+.boe-mod-rim { fill: none; stroke: rgba(36, 77, 182, 0.16); stroke-width: 1; transition: stroke 300ms ease; }
+.boe-mod-icon { fill: none; stroke: var(--blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke 300ms ease; }
+.boe-l1 { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--ink); letter-spacing: -0.005em; transition: fill 300ms ease; paint-order: stroke; stroke: var(--canvas); stroke-width: 5px; stroke-linejoin: round; }
+.boe-l2 { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); letter-spacing: 0.04em; paint-order: stroke; stroke: var(--canvas); stroke-width: 4px; stroke-linejoin: round; }
+.boe-ls { display: none; font-family: var(--sans); font-weight: 600; font-size: 30px; fill: var(--ink); paint-order: stroke; stroke: var(--canvas); stroke-width: 8px; stroke-linejoin: round; }
+.boe-mod.is-spot .boe-mod-halo { opacity: 0.5; }
+.boe-mod.is-on .boe-mod-body { transform: translateY(-7px); }
+.boe-mod.is-on .boe-mod-halo { opacity: 1; }
+.boe-mod.is-on .boe-mod-rim { stroke: rgba(36, 77, 182, 0.45); }
+.boe-mod.is-on .boe-l1 { fill: var(--blue); }
+.boe-mod.is-sel .boe-mod-top-on { opacity: 1; }
+.boe-mod.is-sel .boe-mod-icon { stroke: #ffffff; }
+.boe-mod.is-sel .boe-mod-rim { stroke: rgba(255, 255, 255, 0.45); }
+.boe-mod.is-sel .boe-l1 { fill: var(--blue); }
+.boe-mod:focus-visible .boe-mod-top { stroke: var(--blue); stroke-width: 2.5; }
+
+/* Pause control */
+.boe-pause {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--rule);
+  border-radius: 17px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.boe-pause:hover { color: var(--ink); border-color: var(--rule-strong); }
+.boe-pause-icon {
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) 1px 0 / 3px 10px no-repeat,
+    linear-gradient(currentColor, currentColor) 6px 0 / 3px 10px no-repeat;
+}
+.boe-pause-icon.is-paused { background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+
+/* Contextual panel, outside the graphic */
+.boe-panel {
+  position: relative;
+  margin-top: 8px;
+  min-height: 132px;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 20px;
+}
+.boe-panel-in {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 8px 28px;
+  align-items: start;
+}
+.boe-panel-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #4a70d6, var(--blue-deep));
+  box-shadow: 0 10px 24px -12px rgba(36, 77, 182, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+}
+.boe-panel-badge svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.boe-panel-k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--blue); text-transform: uppercase; }
+.boe-panel-t { margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.08; color: var(--ink); }
+.boe-panel-d { margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
+.boe-panel-dv { margin-top: 6px; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.boe-panel-act { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-size: 14.5px; }
+.boe-scope { background: none; border: 0; padding: 0; font: inherit; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 4px; }
+.boe-scope:hover { color: var(--ink); }
+.boe-panel-scope {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  overflow: hidden;
+  margin: 0;
+}
+.boe-panel-scope > div { padding-top: 14px; border-top: 1px solid var(--rule); }
+.boe-panel-scope dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.boe-panel-scope dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.boe-panel-idle .boe-panel-t { font-size: clamp(22px, 2.1vw, 28px); }
+
+@media (max-width: 760px) {
+  .boe-panel-in { grid-template-columns: 48px minmax(0, 1fr); }
+  .boe-panel-badge { width: 48px; height: 48px; border-radius: 12px; }
+  .boe-panel-del, .boe-panel-scope { grid-column: 1 / -1; }
+  .boe-panel-scope { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .boe-l1, .boe-l2 { display: none; }
+  .boe-ls { display: block; }
+  .boe-stage { display: flex; flex-direction: column; }
+  .boe-pause { position: static; align-self: flex-end; margin-top: 4px; }
+}
+
+/* Reduced motion: a complete, static scene */
+@media (prefers-reduced-motion: reduce) {
+  .boe-flow { animation: none; stroke-dasharray: none; opacity: 0.5; }
+  .boe-mod-body, .boe-mod-halo, .boe-mod-top-on { transition: none; }
+  .boe-pause { display: none; }
+}
+.lab-frame-wide { width: min(100%, 1180px); }
+@media (max-width: 639px) { .lab-frame-wide { width: 100%; } }

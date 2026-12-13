@@ -1,5 +1,5 @@
 import BookButton from "@/components/BookButton";
-import BusinessOperationsEcosystem from "@/components/BusinessOperationsEcosystem";
+import EcosystemDiagramV1 from "@/components/EcosystemDiagramV1";
 
 export default function HeroSection() {
   return (
@@ -18,7 +18,7 @@ export default function HeroSection() {
           </div>
         </div>
         <div className="eh-visual">
-          <BusinessOperationsEcosystem />
+          <EcosystemDiagramV1 />
         </div>
       </div>
       <nav className="wrap eh-strip" aria-label="Our consulting methodology">
