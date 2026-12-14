@@ -29,9 +29,10 @@ export default function Header() {
             ProVerv<span>Consulting</span>
           </a>
           <nav className="nav" aria-label="Main">
-            <a href="#method">How we work</a>
-            <a href="#services">Services</a>
-            <a href="#fit">Who we work with</a>
+            <a href="#approach">Approach</a>
+            <a href="#method">Methodology</a>
+            <a href="#services">Consulting areas</a>
+            <a href="#sectors">Who we serve</a>
             <a href="#faq">FAQ</a>
             <a href="#book" className="btn btn-sm">Book a free call</a>
           </nav>

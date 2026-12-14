@@ -103,3 +103,121 @@ export const ICONS: Record<string, ReactNode> = {
     </>
   ),
 };
+
+// Icons for the operational drags, method stages, lenses and sectors.
+export const MORE_ICONS: Record<string, ReactNode> = {
+  manual: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2.5 2.5" />
+      <path d="M9.5 2.5h5" />
+    </>
+  ),
+  fragmentation: (
+    <>
+      <path d="M9.5 14.5 7 17a3.5 3.5 0 0 1-5-5l2.5-2.5" />
+      <path d="M14.5 9.5 17 7a3.5 3.5 0 0 1 5 5l-2.5 2.5" />
+      <path d="M8 3.5 9 6M3.5 8 6 9M16 20.5 15 18M20.5 16 18 15" />
+    </>
+  ),
+  duplication: (
+    <>
+      <rect x="8" y="8" width="12" height="13" rx="2" />
+      <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" />
+      <path d="M11 13h6M11 16.5h4" />
+    </>
+  ),
+  handoff: (
+    <>
+      <path d="M3 8h14l-3-3" />
+      <path d="M21 16H7l3 3" />
+    </>
+  ),
+  visibility: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M4 20 20 4" />
+    </>
+  ),
+  audit: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+      <path d="M7.5 10.5h6M10.5 7.5v6" />
+    </>
+  ),
+  diagnose: (
+    <>
+      <path d="M3 12h4l2.5-6 4 12 2.5-6h5" />
+    </>
+  ),
+  design: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18M9 21V9" />
+      <path d="M13 13h4M13 16.5h2.5" />
+    </>
+  ),
+  advise: (
+    <>
+      <path d="M4 5h16v10H9l-5 4z" />
+      <path d="M8 9h8M8 12h5" />
+    </>
+  ),
+  check: (
+    <>
+      <path d="M4 12.5 9.5 18 20 6" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
+      <path d="m9 12 2.2 2.2L15.5 10" />
+    </>
+  ),
+  // sectors
+  professional: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+      <path d="M3 13h18" />
+    </>
+  ),
+  it: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="1.6" />
+      <path d="M8 20h8M12 16v4" />
+      <path d="m9 8-2 2 2 2M15 8l2 2-2 2" />
+    </>
+  ),
+  bpo: (
+    <>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <rect x="3" y="13" width="4" height="6" rx="1.6" />
+      <rect x="17" y="13" width="4" height="6" rx="1.6" />
+    </>
+  ),
+  agency: (
+    <>
+      <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z" />
+      <circle cx="7.5" cy="11" r="1.2" />
+      <circle cx="10.5" cy="7" r="1.2" />
+      <circle cx="15" cy="7.5" r="1.2" />
+    </>
+  ),
+  logistics: (
+    <>
+      <path d="M2 6h12v10H2z" />
+      <path d="M14 9h4l3 3v4h-7" />
+      <circle cx="6" cy="17.5" r="2" />
+      <circle cx="17" cy="17.5" r="2" />
+    </>
+  ),
+  public: (
+    <>
+      <path d="M3 21h18M4 10h16M12 3 3.5 8h17z" />
+      <path d="M6 10v8M10 10v8M14 10v8M18 10v8" />
+    </>
+  ),
+};

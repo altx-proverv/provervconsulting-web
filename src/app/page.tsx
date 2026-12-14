@@ -1,19 +1,19 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SiteMotion from "@/components/SiteMotion";
-import { faqs, site } from "@/content/site";
 import HeroSection from "@/components/sections/HeroSection";
-import ProblemSection from "@/components/sections/ProblemSection";
+import DragSection from "@/components/sections/DragSection";
+import ApproachSection from "@/components/sections/ApproachSection";
+import AuditSection from "@/components/sections/AuditSection";
 import MethodSection from "@/components/sections/MethodSection";
-import CostDriversSection from "@/components/sections/CostDriversSection";
 import ServicesSection from "@/components/sections/ServicesSection";
-import AiSection from "@/components/sections/AiSection";
 import SectorsSection from "@/components/sections/SectorsSection";
 import WhySection from "@/components/sections/WhySection";
 import CaseStudiesSection from "@/components/sections/CaseStudiesSection";
 import FounderSection from "@/components/sections/FounderSection";
 import FaqSection from "@/components/sections/FaqSection";
 import BookSection from "@/components/sections/BookSection";
+import { faqs, site } from "@/content/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -46,11 +46,11 @@ export default function Home() {
       <Header />
       <main id="main">
         <HeroSection />
-        <ProblemSection />
+        <DragSection />
+        <ApproachSection />
+        <AuditSection />
         <MethodSection />
-        <CostDriversSection />
         <ServicesSection />
-        <AiSection />
         <SectorsSection />
         <WhySection />
         <CaseStudiesSection />

@@ -12,16 +12,20 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 // Site-wide motion: smooth scrolling, scroll-driven reveals and hero parallax.
 // Content is fully rendered in HTML first; motion only enhances it, and is skipped for reduced motion.
 const STAGGER_GROUPS = [
-  "main .rule-list li",
-  "main .reasons > div",
-  "main .drivers > div",
-  "main .ai-stages > div",
-  "main .case",
-  "main .faq details",
-  "main .team-grid li",
-  "main .fit > div",
-  "main .report-outline li",
-  "main .svc",
+  "main .dg-list li",
+  "main .ap-pillar",
+  "main .au-tab",
+  "main .sv-tab",
+  "main .se-list li",
+  "main .se-out-list li",
+  "main .wy-card",
+  "main .wy-own",
+  "main .cs-card",
+  "main .fd-team li",
+  "main .fq-item",
+  "main .bk-flow li",
+  "main .mt-all > li",
+  "main .mt-terms",
 ];
 
 export default function SiteMotion() {
@@ -63,7 +67,7 @@ export default function SiteMotion() {
         if (!items.length) return;
         gsap.set(items, { y: 32, autoAlpha: 0 });
         ScrollTrigger.batch(items, {
-          start: "top 90%",
+          start: "top 97%",
           once: true,
           onEnter: (batch) => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true }),
         });
@@ -80,7 +84,21 @@ export default function SiteMotion() {
     // Fonts change line breaks; recalculate once they are ready.
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
+    // Interactive sections (explorer, FAQ) change the page height; keep trigger positions in step.
+    let t = 0;
+    let lastH = document.body.scrollHeight;
+    const ro = new ResizeObserver(() => {
+      const hNow = document.body.scrollHeight;
+      if (Math.abs(hNow - lastH) < 2) return;
+      lastH = hNow;
+      window.clearTimeout(t);
+      t = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.querySelector("main")!);
+
     return () => {
+      ro.disconnect();
+      window.clearTimeout(t);
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

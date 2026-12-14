@@ -318,6 +318,7 @@ export const auditOutline = [
 
 // Case studies: replace any [bracketed] text with the real details before launch.
 export type CaseStudy = {
+  metric?: { from: number; to: number; unit: string; label: string };
   level: string;
   title: string;
   client: string;
@@ -347,6 +348,7 @@ export const caseStudies: CaseStudy[] = [
     results: ["[Add a measurable result]", "[Add a second result]"],
   },
   {
+    metric: { from: 87, to: 98, unit: "%", label: "Service desk throughput" },
     level: "One problem: Service desk throughput",
     title: "Productivity improvement for an IT service desk BPO",
     client: "An IT service desk business process outsourcing provider",
@@ -506,4 +508,87 @@ export const capabilities: Capability[] = [
     audits: "Data intake sources, deduplication rules, enrichment & hygiene ownership.",
     delivers: "Data-hygiene SOPs, validation rules & ongoing data-quality scorecard.",
   },
+];
+
+// ===== Final company deck content (authoritative) =====
+
+// Slide 2: the operational drag
+export const drags = [
+  { id: "manual", name: "Manual Effort", text: "Skilled teams spending billable or high-value hours on repetitive administrative steps." },
+  { id: "fragmentation", name: "System Fragmentation", text: "Disconnected CRM, billing, project, and reporting tools requiring constant copy-paste reconciliation." },
+  { id: "duplication", name: "Duplicated Work", text: "Overlapping reviews, redundant approvals, and repeated data entry across departments." },
+  { id: "handoff", name: "Handoff Friction", text: "Delays and errors when client work or internal data moves between sales, delivery, finance, and support." },
+  { id: "visibility", name: "Poor Spend Visibility", text: "Limited clarity into baseline operational costs, vendor overlap, and true workflow bottlenecks." },
+];
+
+// Slide 3: two pillars
+export const pillars = [
+  {
+    id: "human",
+    label: "Pillar 01",
+    name: "Human Consulting Judgment",
+    text: "We evaluate context, organizational nuance, governance, and real-world team constraints before recommending a single change.",
+  },
+  {
+    id: "ai",
+    label: "Pillar 02",
+    name: "AI-Assisted Operational Analysis",
+    text: "We use AI tools responsibly to map workflows faster, surface hidden patterns, and pinpoint practical automation and simplification opportunities.",
+  },
+];
+
+// Slide 10: four opportunity assessment lenses
+export const lenses = [
+  { id: "time", num: "01", name: "Time & Effort Leakage", text: "Identifying manual steps and coordination overhead that consume skilled team capacity." },
+  { id: "handoffs", num: "02", name: "Workflow & Handoff Bottlenecks", text: "Pinpointing delays, rework, and unclear ownership between sales, delivery, finance, and support." },
+  { id: "duplication", num: "03", name: "Process & Tool Duplication", text: "Uncovering redundant workflows, overlapping software tools, and fragmented data paths." },
+  { id: "governance", num: "04", name: "Governance & Spend Controls", text: "Establishing clearer approval thresholds, baseline tracking, and operational accountability." },
+];
+
+// Slides 4–5: methodology and deliverables
+export const journey = [
+  {
+    id: "audit",
+    num: "01",
+    tag: "Initial paid engagement",
+    name: "Audit",
+    text: "Review in-scope workflows, baseline spending, cost drivers, handoffs, manual effort, duplication, and automation opportunities.",
+    deliverable: "Operational Audit Report",
+    deliverableText: "Documented findings and prioritized cost-optimization opportunities. Scoped to one function or workflow, with minimal disruption to daily operations.",
+  },
+  {
+    id: "diagnose",
+    num: "02",
+    tag: "Root-cause assessment",
+    name: "Diagnose",
+    text: "Deeper impact analysis, operational data validation, cost baselining, opportunity sizing, and prioritization across key bottlenecks.",
+    deliverable: "Diagnostic Assessment & Business Case",
+    deliverableText: "Structured assessment and business case where operational data permits. Opportunities are sized only where the evidence supports it.",
+  },
+  {
+    id: "design",
+    num: "03",
+    tag: "Operational blueprinting",
+    name: "Design",
+    text: "Redesign processes, governance, SOPs, operating workflows, measurement frameworks, and practical AI enablement.",
+    deliverable: "Practical Optimization Blueprint",
+    deliverableText: "Redesigned workflows, SOPs, governance, and phased internal implementation roadmap built for your team to own and maintain independently.",
+  },
+  {
+    id: "advise",
+    num: "04",
+    tag: "Executive guidance",
+    name: "Advise",
+    text: "Ongoing advisory through a retainer: progress reviews and guidance while your team implements. ProVerv does not execute or manage client operations.",
+    deliverable: "Advisory Review Frameworks",
+    deliverableText: "Executive decision-support cadence, governance checklists, and KPI progress-review frameworks. Advisory oversight only, never outsourced execution.",
+  },
+];
+
+// Slide 15: how engagements move forward
+export const progression = [
+  { num: "01", name: "Free Discovery Call", text: "Confirm fit and the priority function or workflow." },
+  { num: "02", name: "Operational Audit", text: "Map the function, baseline costs and opportunities." },
+  { num: "03", name: "Diagnosis", text: "Root causes, impact and opportunity sizing." },
+  { num: "04", name: "Design & Advise", text: "Solution blueprint, then an ongoing advisory retainer." },
 ];
