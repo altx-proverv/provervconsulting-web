@@ -7,6 +7,7 @@ export default function Footer() {
       <div className="wrap foot-grid">
         <div>
           <Link href="/" className="wordmark">ProVerv<span>Consulting</span></Link>
+          <p className="foot-tag">Your Fractional COO Without Payroll</p>
           <p style={{ marginTop: 12, maxWidth: "46ch" }}>
             AI-powered business operations consulting for B2B service organizations and the public sector. ProVerv Consulting is a trading name of {site.entity}, a
             company registered in India.

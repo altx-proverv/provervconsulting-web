@@ -20,7 +20,7 @@ const STAGGER_GROUPS = [
   "main .se-out-list li",
   "main .wy-card",
   "main .wy-own",
-  "main .cs-card",
+  "main .cs-item",
   "main .fq-item",
   "main .bk-flow li",
   "main .mt-all > li",
@@ -33,6 +33,7 @@ export default function SiteMotion() {
 
     const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.1 });
     lenis.on("scroll", ScrollTrigger.update);
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
@@ -100,6 +101,7 @@ export default function SiteMotion() {
       window.clearTimeout(t);
       ctx.revert();
       gsap.ticker.remove(tick);
+      (window as unknown as { __lenis?: Lenis }).__lenis = undefined;
       lenis.destroy();
     };
   }, []);

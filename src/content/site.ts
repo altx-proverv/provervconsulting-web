@@ -316,63 +316,125 @@ export const auditOutline = [
   "Recommended next steps",
 ];
 
-// Case studies follow the standard consulting format: Context, Challenge, Approach, Impact.
+// Case studies follow the ProVerv case study template: Snapshot, Context, Challenge,
+// Approach, Impact, What the client owns now, optional quote.
 // Replace any [bracketed] text with the real details before launch. Report verified results only.
 export type CaseStudy = {
+  id: string;
   metric?: { from: number; to: number; unit: string; label: string };
   level: string;
   title: string;
-  engagement: { label: string; value: string }[];
+  headline: string;
+  snapshot: { label: string; value: string }[];
   context: string;
   challenge: string;
-  approach: string;
-  impact: string[];
+  baseline: { metric: string; value: string; how: string }[];
+  approach: { stage: string; text: string }[];
+  impact: { metric: string; before: string; after: string; change: string; period: string; status: string }[];
+  owns: string;
+  quote?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: "service-desk",
     metric: { from: 87, to: 98, unit: "%", label: "Service desk throughput" },
     level: "One problem",
-    title: "Productivity improvement for an IT service desk BPO",
-    engagement: [
+    title: "Throughput restored for an IT service desk BPO",
+    headline: "Throughput rose from 87% to 98%, removing about $200,000 a month in contract penalties.",
+    snapshot: [
+      { label: "Client type", value: "IT service desk BPO [size band, delivery model]" },
       { label: "Function", value: "Service Delivery Operations" },
-      { label: "Duration", value: "[Add weeks or months]" },
+      { label: "Engagement level", value: "One problem" },
+      { label: "Stages delivered", value: "[Audit / Diagnose / Design / Advise]" },
+      { label: "Duration", value: "[Weeks or months]" },
+      { label: "ProVerv team", value: "[Who worked on it]" },
     ],
-    context: "An IT service desk business process outsourcing provider delivering support under contracted service levels.",
-    challenge: "Throughput stood at 87%, below the contracted service level, exposing the provider to monthly penalties of about $200,000.",
-    approach: "[Add what was changed: for example, workflow, routing, staffing model or quality checks, and how the team adopted it.]",
+    context: "An IT service desk BPO delivering support under contracted service levels. [Add scale: seats, ticket volume, number of client contracts.]",
+    challenge:
+      "Throughput stood at 87%, below the level the contract required. The shortfall exposed the provider to penalties of about $200,000 a month. [Add the root cause in the client's words.]",
+    baseline: [
+      { metric: "Throughput", value: "87%", how: "[Source and period]" },
+      { metric: "Penalty exposure", value: "About $200,000 a month", how: "[Contract SLA terms]" },
+    ],
+    approach: [
+      { stage: "Audit", text: "[What was mapped: ticket flow, routing, shift patterns, quality checks]" },
+      { stage: "Diagnose", text: "[Root causes found and how they were prioritised]" },
+      { stage: "Design", text: "[What changed]" },
+      { stage: "Advise", text: "[How the client team was supported through rollout]" },
+      { stage: "Client team's role", text: "[Who implemented]" },
+    ],
     impact: [
-      "Throughput increased from 87% to 98%",
-      "About $200,000 a month in penalties avoided, around $2.4 million a year",
+      { metric: "Throughput", before: "87%", after: "98%", change: "+11 points", period: "[Period]", status: "[Verified]" },
+      { metric: "Penalties avoided", before: "About $200,000 a month", after: "$0 [confirm]", change: "About $2.4 million a year, annualised", period: "[Period]", status: "[Verified]" },
     ],
+    owns: "[The process or scorecard the client team runs today.]",
   },
   {
+    id: "procurement",
     level: "One function",
     title: "Procurement operations for a fleet technology company",
-    engagement: [
+    headline: "Purchasing, supplier and approval workflows optimized for an IoT fleet solutions provider. [Add the headline result.]",
+    snapshot: [
+      { label: "Client type", value: "Hybrid software development company serving fleet management [size band]" },
       { label: "Function", value: "Procurement Operations" },
-      { label: "Duration", value: "[Add weeks or months]" },
+      { label: "Engagement level", value: "One function" },
+      { label: "Stages delivered", value: "[Audit / Diagnose / Design / Advise]" },
+      { label: "Duration", value: "[Weeks or months]" },
+      { label: "ProVerv team", value: "[Who worked on it]" },
     ],
     context:
-      "A hybrid software development company serving fleet management with IoT devices (CCTV, ADAS, DMS, GPS) for sensitive operations such as banking cash vans and transporters.",
-    challenge: "[Add the procurement problem and its baseline: for example, approval cycle time, supplier count or spend visibility.]",
-    approach: "Optimized procurement operations across purchasing, supplier and approval workflows. [Add what changed.]",
-    impact: ["[Add a measurable result: baseline, outcome and period]", "[Add a second result]"],
+      "The company builds and supports IoT fleet solutions, including CCTV, ADAS, DMS and GPS, for sensitive operations such as banking cash vans and transporters. [Add scale: device volume, supplier count, monthly spend.]",
+    challenge: "[The procurement problem and what it cost: for example, slow approvals delaying deployments, supplier sprawl, or poor spend visibility.]",
+    baseline: [
+      { metric: "[e.g. Purchase approval cycle time]", value: "[Value]", how: "[Source and period]" },
+      { metric: "[e.g. Active suppliers per category]", value: "[Value]", how: "[Source and period]" },
+      { metric: "[e.g. Spend under contract]", value: "[Value]", how: "[Source and period]" },
+    ],
+    approach: [
+      { stage: "Audit", text: "[Requisition-to-payment workflow, vendor onboarding, recurring spend]" },
+      { stage: "Diagnose", text: "[Root causes and priorities]" },
+      { stage: "Design", text: "[For example: approval matrix, vendor intake SOP, spend-visibility governance]" },
+      { stage: "Advise", text: "[Support during rollout]" },
+      { stage: "Client team's role", text: "[Who implemented]" },
+    ],
+    impact: [
+      { metric: "[Metric]", before: "[Value]", after: "[Value]", change: "[Change]", period: "[Period]", status: "[Verified]" },
+      { metric: "[Cost or time metric]", before: "[Value]", after: "[Value]", change: "[Change]", period: "[Period]", status: "[Verified]" },
+    ],
+    owns: "[The procurement process and controls the client team runs today.]",
   },
   {
+    id: "startups",
     level: "Whole operation",
     title: "Zero-to-one operations for startup launches",
-    engagement: [
-      { label: "Scope", value: "Operations setup for launch" },
-      { label: "Duration", value: "[Add weeks or months]" },
+    headline: "MVPs launched with governance, reporting dashboards and customer onboarding in place. [Add the headline result.]",
+    snapshot: [
+      { label: "Client type", value: "Early-stage startups in healthcare, skincare and image consulting [how many]" },
+      { label: "Function", value: "Operations setup across functions" },
+      { label: "Engagement level", value: "Whole operation" },
+      { label: "Stages delivered", value: "[Audit / Diagnose / Design / Advise]" },
+      { label: "Duration", value: "[Weeks or months, per launch]" },
+      { label: "ProVerv team", value: "[Who worked on it]" },
     ],
-    context: "Early-stage startups in healthcare, skincare and image consulting preparing to launch a minimum viable product.",
-    challenge: "Founders needed to reach market fit without the operations to support a launch. [Add the specific starting point.]",
-    approach: "Set up operational governance, reporting dashboards and a customer onboarding process for each launch. [Add how the work ran.]",
+    context: "Founders preparing to launch a minimum viable product and reach market fit. [Add the stage, team size and launch timeline.]",
+    challenge:
+      "The founders had no operations to support a launch. [Add what was missing at the start, such as no onboarding process, no reporting, or unclear ownership, and what that risked.]",
+    baseline: [
+      { metric: "[e.g. Time from sign-up to onboarded customer]", value: "[Value or no process]", how: "[Source]" },
+      { metric: "[e.g. Reporting in place]", value: "[None / manual]", how: "[Source]" },
+    ],
+    approach: [
+      { stage: "Audit", text: "[What existed and what was missing]" },
+      { stage: "Design", text: "Operational governance, reporting dashboards and a customer onboarding process for each launch" },
+      { stage: "Advise", text: "[How the founders were supported through launch]" },
+      { stage: "Client team's role", text: "[Who ran it]" },
+    ],
     impact: [
-      "MVP launched with operational governance, reporting dashboards and customer onboarding in place",
-      "[Add a measurable result: baseline, outcome and period]",
+      { metric: "MVP launched", before: "Not launched", after: "Launched with governance, dashboards and onboarding in place", change: "n/a", period: "[Launch date]", status: "Verified" },
+      { metric: "[e.g. Onboarding time or first-customer count]", before: "[Value]", after: "[Value]", change: "[Change]", period: "[Period]", status: "[Verified]" },
     ],
+    owns: "[The governance and reporting rhythm the founders run today.]",
   },
 ];
 

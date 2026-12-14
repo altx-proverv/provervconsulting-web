@@ -688,7 +688,16 @@ export default function BusinessOperationsEcosystem() {
                   <button type="button" className="boe-scope" aria-expanded={scopeOpen} onClick={() => setScopeOpen((v) => !v)}>
                     {scopeOpen ? "Hide audit scope" : "Show audit scope"}
                   </button>
-                  <a href="#services" className="link">View consulting area</a>
+                  <a
+                    href={`#services`}
+                    className="link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent("pv:select-area", { detail: sel.cap.id }));
+                    }}
+                  >
+                    View {sel.cap.name}
+                  </a>
                 </div>
               </div>
               <AnimatePresence initial={false}>

@@ -6,7 +6,7 @@ export default function FounderSection() {
   return (
     <section id="team" className="sx" aria-labelledby="fd-h">
       <div className="wrap">
-        <SectionHead id="fd-h" num="" eyebrow="Leadership" title="Led by an operator." />
+        <SectionHead id="fd-h" num="" eyebrow="Leadership" title="Led by an Operator." />
         <div className="fd">
           <div className="fd-photo">
             <Portrait photo={founder.photo} initials={founder.initials} name={founder.name} />

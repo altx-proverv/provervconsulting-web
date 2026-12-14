@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { capabilities } from "@/content/site";
 import { ICONS, MORE_ICONS } from "@/components/ecosystem/icons";
@@ -11,6 +11,39 @@ export default function ServicesSection() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const c = capabilities[active];
+
+  // The hero's "View <area>" link and #area-<id> URLs open the matching area here,
+  // then scroll to it: the section on desktop, the selected tab on mobile.
+  useEffect(() => {
+    const scrollToArea = (i: number) => {
+      const mobile = window.innerWidth < 1024;
+      const el = mobile ? tabs.current[i] : document.getElementById("services");
+      if (!el) return;
+      const target = () => el.getBoundingClientRect().top + window.scrollY - (mobile ? 104 : 88);
+      const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o?: { immediate?: boolean; duration?: number }) => void } }).__lenis;
+      if (lenis) lenis.scrollTo(target(), { duration: 1.1 });
+      else window.scrollTo(0, target());
+      // Layout can shift while content above reveals: settle on the final position.
+      window.setTimeout(() => {
+        const off = el.getBoundingClientRect().top - (mobile ? 104 : 88);
+        if (Math.abs(off) > 24) {
+          if (lenis) lenis.scrollTo(target(), { duration: 0.5 });
+          else window.scrollTo(0, target());
+        }
+      }, 1300);
+    };
+    const pick = (id: string) => {
+      const i = capabilities.findIndex((x) => x.id === id);
+      if (i < 0) return;
+      setActive(i);
+      requestAnimationFrame(() => scrollToArea(i));
+    };
+    const onPick = (e: Event) => pick((e as CustomEvent<string>).detail);
+    window.addEventListener("pv:select-area", onPick);
+    const m = window.location.hash.match(/^#area-(.+)$/);
+    if (m) pick(m[1]);
+    return () => window.removeEventListener("pv:select-area", onPick);
+  }, []);
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const n = capabilities.length;

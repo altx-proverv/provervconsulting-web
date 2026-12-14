@@ -9,7 +9,7 @@ import SectionHead from "./SectionHead";
 export default function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="sx" aria-labelledby="fq-h">
+    <section id="faq" className="sx is-wash" aria-labelledby="fq-h">
       <div className="wrap fq">
         <div className="fq-side">
           <SectionHead id="fq-h" num="09" eyebrow="Questions" title="What leaders ask before they start." />
