@@ -39,7 +39,7 @@ export default function CaseStudiesSection() {
   );
 
   return (
-    <section id="case-studies" ref={root} className="sx is-wash" aria-labelledby="cs-h">
+    <section id="case-studies" ref={root} className="sx" aria-labelledby="cs-h">
       <div className="wrap">
         <SectionHead
           split
@@ -47,7 +47,7 @@ export default function CaseStudiesSection() {
           num=""
           eyebrow="Case studies"
           title="Work at three levels."
-          lede="A whole operation, one function, and one specific problem. Client names are withheld."
+          lede="One problem, one function and a whole operation, each told as context, challenge, approach and impact. Client names are withheld."
         />
         <div className="cs-grid">
           {caseStudies.map((c) => (
@@ -70,17 +70,25 @@ export default function CaseStudiesSection() {
                   <p className="cs-metric-l">{c.metric.label}</p>
                 </div>
               )}
+              <dl className="cs-meta">
+                {c.engagement.map((e) => (
+                  <div key={e.label}>
+                    <dt>{e.label}</dt>
+                    <dd>{e.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <dl className="cs-dl">
-                <dt>Client</dt>
-                <dd>{c.client}</dd>
+                <dt>Context</dt>
+                <dd>{c.context}</dd>
                 <dt>Challenge</dt>
                 <dd>{c.challenge}</dd>
-                <dt>What we did</dt>
-                <dd>{c.work}</dd>
-                <dt>Results</dt>
+                <dt>Approach</dt>
+                <dd>{c.approach}</dd>
+                <dt>Impact</dt>
                 <dd>
                   <ul>
-                    {c.results.map((r) => (
+                    {c.impact.map((r) => (
                       <li key={r}>{r}</li>
                     ))}
                   </ul>

@@ -424,21 +424,21 @@ export default function BusinessOperationsEcosystem() {
           <defs>
             <linearGradient id="boe-g-top" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#ffffff" />
-              <stop offset="1" stopColor="#eef2fb" />
+              <stop offset="1" stopColor="#f0f3fa" />
             </linearGradient>
             <linearGradient id="boe-g-top-on" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#4a70d6" />
+              <stop offset="0" stopColor="#5071c5" />
               <stop offset="1" stopColor="#244db6" />
             </linearGradient>
             <linearGradient id="boe-g-slab" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#f6f8fd" />
-              <stop offset="0.5" stopColor="#e9eef8" />
-              <stop offset="1" stopColor="#d5ddf0" />
+              <stop offset="0" stopColor="#f6f8fc" />
+              <stop offset="0.5" stopColor="#e9edf8" />
+              <stop offset="1" stopColor="#d5ddf1" />
             </linearGradient>
             <linearGradient id="boe-g-base" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#3f67d1" />
+              <stop offset="0" stopColor="#4568c1" />
               <stop offset="0.55" stopColor="#244db6" />
-              <stop offset="1" stopColor="#1b3b8f" />
+              <stop offset="1" stopColor="#203e8e" />
             </linearGradient>
             <linearGradient id="boe-g-sweep" x1="0" y1="0" x2="1" y2="-0.5">
               <stop offset="0" stopColor="#244db6" stopOpacity="0" />
@@ -450,23 +450,23 @@ export default function BusinessOperationsEcosystem() {
             </linearGradient>
             <linearGradient id="boe-g-glass" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-              <stop offset="1" stopColor="#c9d6f3" stopOpacity="0.8" />
+              <stop offset="1" stopColor="#cad4ed" stopOpacity="0.8" />
             </linearGradient>
             <linearGradient id="boe-g-cr-a" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#7d98e0" stopOpacity="0.95" />
+              <stop offset="0" stopColor="#8098d5" stopOpacity="0.95" />
               <stop offset="1" stopColor="#244db6" stopOpacity="0.95" />
             </linearGradient>
             <linearGradient id="boe-g-cr-b" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#b9c9f0" stopOpacity="0.95" />
-              <stop offset="1" stopColor="#4a70d6" stopOpacity="0.95" />
+              <stop offset="0" stopColor="#bbc8e8" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#5071c5" stopOpacity="0.95" />
             </linearGradient>
             <linearGradient id="boe-g-cr-c" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#e6ecfa" stopOpacity="0.98" />
-              <stop offset="1" stopColor="#8aa3e4" stopOpacity="0.95" />
+              <stop offset="0" stopColor="#e7ebf7" stopOpacity="0.98" />
+              <stop offset="1" stopColor="#8da2d9" stopOpacity="0.95" />
             </linearGradient>
             <radialGradient id="boe-g-core" cx="0.5" cy="0.5" r="0.5">
               <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="0.25" stopColor="#dbe4fa" stopOpacity="0.9" />
+              <stop offset="0.25" stopColor="#dee4f4" stopOpacity="0.9" />
               <stop offset="0.6" stopColor="#244db6" stopOpacity="0.25" />
               <stop offset="1" stopColor="#244db6" stopOpacity="0" />
             </radialGradient>
@@ -481,8 +481,8 @@ export default function BusinessOperationsEcosystem() {
             </radialGradient>
             <radialGradient id="boe-g-pearl" cx="0.38" cy="0.35" r="0.7">
               <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.6" stopColor="#e9eefb" />
-              <stop offset="1" stopColor="#a9bcec" />
+              <stop offset="0.6" stopColor="#e9edf8" />
+              <stop offset="1" stopColor="#acbbe3" />
             </radialGradient>
             <radialGradient id="boe-g-fade" cx="0.5" cy="0.52" r="0.55">
               <stop offset="0.25" stopColor="#fff" stopOpacity="1" />

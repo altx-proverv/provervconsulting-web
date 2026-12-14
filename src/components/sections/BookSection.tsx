@@ -10,7 +10,7 @@ export default function BookSection() {
             <path
               key={i}
               className="bk-line"
-              style={{ animationDelay: `${-i * 1.3}s`, opacity: 0.18 + (i % 3) * 0.08 }}
+              style={{ animationDelay: `${-i * 1.3}s`, opacity: 0.08 + (i % 3) * 0.05 }}
               d={`M-40 ${120 + i * 70} C 360 ${60 + i * 80}, 760 ${200 + i * 50}, 1480 ${110 + i * 72}`}
             />
           ))}
@@ -18,21 +18,21 @@ export default function BookSection() {
       </div>
       <div className="wrap bk-in">
         <div className="bk-copy">
-          <p className="sx-eyebrow is-light">
+          <p className="sx-eyebrow">
             <span>10</span>Start the conversation
           </p>
           <h2 id="bk-h" className="bk-title">
             Let&apos;s find out where your business is spending more than it should.
           </h2>
           <div className="bk-actions">
-            <BookButton label="Book a Free Discovery Call" className="btn btn-light" />
+            <BookButton label="Book a Free Discovery Call" className="btn" />
             <a href={`mailto:${site.email}`} className="bk-mail">
               {site.email}
             </a>
           </div>
         </div>
         <div className="bk-flow">
-          <p className="sx-k is-light">How engagements move forward</p>
+          <p className="sx-k">How engagements move forward</p>
           <ol role="list">
             {progression.map((p) => (
               <li key={p.num}>

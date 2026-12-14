@@ -21,7 +21,6 @@ const STAGGER_GROUPS = [
   "main .wy-card",
   "main .wy-own",
   "main .cs-card",
-  "main .fd-team li",
   "main .fq-item",
   "main .bk-flow li",
   "main .mt-all > li",

@@ -316,47 +316,62 @@ export const auditOutline = [
   "Recommended next steps",
 ];
 
-// Case studies: replace any [bracketed] text with the real details before launch.
+// Case studies follow the standard consulting format: Context, Challenge, Approach, Impact.
+// Replace any [bracketed] text with the real details before launch. Report verified results only.
 export type CaseStudy = {
   metric?: { from: number; to: number; unit: string; label: string };
   level: string;
   title: string;
-  client: string;
+  engagement: { label: string; value: string }[];
+  context: string;
   challenge: string;
-  work: string;
-  results: string[];
+  approach: string;
+  impact: string[];
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    level: "Business operations",
-    title: "Zero-to-one operations for startup launches",
-    client: "Early-stage startups in healthcare, skincare and image consulting",
-    challenge: "Founders needed to launch a minimum viable product and reach market fit without the operations to support it. [Add the specific starting point.]",
-    work: "Set up operational governance, reporting dashboards and a customer onboarding process to support each launch. [Add how the work ran.]",
-    results: [
-      "MVP launched with operational governance, reporting dashboards and customer onboarding in place",
-      "[Add a measurable result]",
+    metric: { from: 87, to: 98, unit: "%", label: "Service desk throughput" },
+    level: "One problem",
+    title: "Productivity improvement for an IT service desk BPO",
+    engagement: [
+      { label: "Function", value: "Service Delivery Operations" },
+      { label: "Duration", value: "[Add weeks or months]" },
+    ],
+    context: "An IT service desk business process outsourcing provider delivering support under contracted service levels.",
+    challenge: "Throughput stood at 87%, below the contracted service level, exposing the provider to monthly penalties of about $200,000.",
+    approach: "[Add what was changed: for example, workflow, routing, staffing model or quality checks, and how the team adopted it.]",
+    impact: [
+      "Throughput increased from 87% to 98%",
+      "About $200,000 a month in penalties avoided, around $2.4 million a year",
     ],
   },
   {
-    level: "One function: Procurement",
+    level: "One function",
     title: "Procurement operations for a fleet technology company",
-    client: "A hybrid software development company serving fleet management with IoT devices (CCTV, ADAS, DMS, GPS) for sensitive operations such as banking cash vans and transporters",
-    challenge: "[Add the procurement problem: for example, approval delays, supplier sprawl or spend visibility.]",
-    work: "Optimized procurement operations across purchasing, supplier and approval workflows. [Add what changed.]",
-    results: ["[Add a measurable result]", "[Add a second result]"],
+    engagement: [
+      { label: "Function", value: "Procurement Operations" },
+      { label: "Duration", value: "[Add weeks or months]" },
+    ],
+    context:
+      "A hybrid software development company serving fleet management with IoT devices (CCTV, ADAS, DMS, GPS) for sensitive operations such as banking cash vans and transporters.",
+    challenge: "[Add the procurement problem and its baseline: for example, approval cycle time, supplier count or spend visibility.]",
+    approach: "Optimized procurement operations across purchasing, supplier and approval workflows. [Add what changed.]",
+    impact: ["[Add a measurable result: baseline, outcome and period]", "[Add a second result]"],
   },
   {
-    metric: { from: 87, to: 98, unit: "%", label: "Service desk throughput" },
-    level: "One problem: Service desk throughput",
-    title: "Productivity improvement for an IT service desk BPO",
-    client: "An IT service desk business process outsourcing provider",
-    challenge: "Throughput was below the level the contract required, putting the provider at risk of service-level penalties. [Add detail.]",
-    work: "[Add what was changed: for example, workflow, staffing model, routing or quality checks.]",
-    results: [
-      "Throughput increased from 87% to 98%",
-      "About $200,000 a month in penalties avoided, around $2.4 million a year",
+    level: "Whole operation",
+    title: "Zero-to-one operations for startup launches",
+    engagement: [
+      { label: "Scope", value: "Operations setup for launch" },
+      { label: "Duration", value: "[Add weeks or months]" },
+    ],
+    context: "Early-stage startups in healthcare, skincare and image consulting preparing to launch a minimum viable product.",
+    challenge: "Founders needed to reach market fit without the operations to support a launch. [Add the specific starting point.]",
+    approach: "Set up operational governance, reporting dashboards and a customer onboarding process for each launch. [Add how the work ran.]",
+    impact: [
+      "MVP launched with operational governance, reporting dashboards and customer onboarding in place",
+      "[Add a measurable result: baseline, outcome and period]",
     ],
   },
 ];

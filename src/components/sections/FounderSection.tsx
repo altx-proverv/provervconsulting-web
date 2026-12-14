@@ -1,12 +1,12 @@
 import Portrait from "@/components/Portrait";
-import { site, founder, team } from "@/content/site";
+import { site, founder } from "@/content/site";
 import SectionHead from "./SectionHead";
 
 export default function FounderSection() {
   return (
     <section id="team" className="sx" aria-labelledby="fd-h">
       <div className="wrap">
-        <SectionHead id="fd-h" num="" eyebrow="Leadership" title="The team behind ProVerv." />
+        <SectionHead id="fd-h" num="" eyebrow="Leadership" title="Led by an operator." />
         <div className="fd">
           <div className="fd-photo">
             <Portrait photo={founder.photo} initials={founder.initials} name={founder.name} />
@@ -23,21 +23,12 @@ export default function FounderSection() {
               <span>{founder.title}</span>
             </p>
             <p className="sx-p">
-              Hemal has spent about two decades running and improving operations, including roles at Google and Amazon, across
-              vendor strategy, commercial programs and service operations. He founded ProVerv to bring that operating discipline
-              to growing service organizations, at a scope that fits them.
+              Hemal has spent about two decades running and improving operations at global technology companies, across vendor
+              strategy, commercial programs and service operations. He founded ProVerv to bring that operating discipline to growing
+              service businesses and public sector teams.
             </p>
           </div>
         </div>
-        <ul className="fd-team" role="list">
-          {team.map((m) => (
-            <li key={m.name}>
-              <Portrait photo={m.photo} initials={m.initials} name={m.name} className="portrait portrait-sm" />
-              <p className="fd-tn">{m.name}</p>
-              <p className="fd-tt">{m.title}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
