@@ -2022,3 +2022,9 @@ a {
 .foot-h { color: #fff; }
 .wy-own { background: var(--ink); color: #fff; border-color: var(--ink); }
 .wy-own-p { color: rgba(255, 255, 255, 0.78); }
+
+/* ---------- Logo ---------- */
+.wordmark { display: inline-flex; align-items: center; line-height: 0; }
+.logo { display: block; height: 46px; width: auto; }
+.site-footer .logo { height: 48px; }
+@media (max-width: 600px) { .site-header .logo { height: 34px; } }

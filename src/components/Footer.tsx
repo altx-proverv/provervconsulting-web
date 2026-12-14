@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap foot-grid">
         <div>
-          <Link href="/" className="wordmark">ProVerv<span>Consulting</span></Link>
+          <Link href="/" className="wordmark"><Logo light /></Link>
           <p className="foot-tag">Your Fractional COO Without Payroll</p>
           <p style={{ marginTop: 12, maxWidth: "46ch" }}>
             AI-powered business operations consulting for B2B service organizations and the public sector. ProVerv Consulting is a trading name of {site.entity}, a
