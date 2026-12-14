@@ -88,7 +88,7 @@ export default function DragSection() {
           split
           id="dg-h"
           num="02"
-          eyebrow="The operational drag"
+          eyebrow="Value Stream Mapping"
           title="Growth often hides operational waste."
           lede="As organizations scale, workflows fragment across disconnected tools and teams. Costs rise quietly through friction rather than headcount alone."
         />
@@ -110,8 +110,8 @@ export default function DragSection() {
               <stop offset="1" stopColor="#244db6" stopOpacity="0.25" />
             </linearGradient>
           </defs>
-          <text className="dg-end" x={20} y={Y - 40}>Work in</text>
-          <text className="dg-end" x={1180} y={Y - 40} textAnchor="end">Value out</text>
+          <text className="dg-end" x={20} y={Y - 40}>Workflow</text>
+          <text className="dg-end" x={1180} y={Y - 40} textAnchor="end">Waste Identified</text>
           <path className="dg-ch" d={PIPE} />
           <path className="dg-flow" d={PIPE} />
           <path id="dg-pipe" className="dg-core" d={PIPE} />

@@ -27,6 +27,11 @@ export default function FounderSection() {
               strategy, commercial programs and service operations. He founded ProVerv to bring that operating discipline to growing
               service businesses and public sector teams.
             </p>
+            <p className="fd-link">
+              <a href={site.linkedinFounder} target="_blank" rel="noopener" className="link">
+                Hemal Dua on LinkedIn
+              </a>
+            </p>
           </div>
         </div>
       </div>

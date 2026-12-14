@@ -22,9 +22,6 @@ export default function Footer() {
               <a href={site.linkedinCompany} target="_blank" rel="noopener">ProVerv Consulting on LinkedIn</a>
             </p>
           )}
-          <p>
-            <a href={site.linkedinFounder} target="_blank" rel="noopener">Hemal Dua on LinkedIn</a>
-          </p>
         </div>
         <div>
           <p className="foot-h">Legal</p>

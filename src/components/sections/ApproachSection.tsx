@@ -89,6 +89,7 @@ export default function ApproachSection() {
 
             {/* Human judgment: a lens with context rings and annotations */}
             <g>
+              <text className="ap-head" x={200} y={58} textAnchor="middle">What experience weighs</text>
               <circle cx={200} cy={210} r={130} className="ap-ring-soft" />
               <circle cx={200} cy={210} r={104} className="ap-ring ap-ring-a" />
               <circle cx={200} cy={210} r={78} className="ap-ring ap-ring-b" />
@@ -119,10 +120,29 @@ export default function ApproachSection() {
                 const on = PATTERN.has(`${c}-${r}`);
                 return <circle key={n} cx={c * 26} cy={r * 30} r={3.2} className={`ap-dot${on ? " is-pattern" : ""}`} />;
               })}
+              {/* the four Audit lenses, tagged on the patterns the analysis surfaces */}
+              {[
+                { x: 26, y: 150, t: "Time leakage", side: 1 },
+                { x: 104, y: 120, t: "Handoff delays", side: 1 },
+                { x: 182, y: 60, t: "Tool duplication", side: -1 },
+                { x: 260, y: 30, t: "Spend outliers", side: -1 },
+              ].map((l) => {
+                const w = l.t.length * 6.9 + 18;
+                const x0 = l.side > 0 ? l.x + 9 : l.x - 9 - w;
+                return (
+                  <g key={l.t} className="ap-lens">
+                    <rect x={x0} y={l.y - 25} width={w} height={20} rx={10} className="ap-lens-pill" />
+                    <text x={x0 + 9} y={l.y - 11} className="ap-lens-t">{l.t}</text>
+                  </g>
+                );
+              })}
               <g className="ap-scan">
                 <rect x={-40} y={-14} width={40} height={ROWS * 32} fill="url(#ap-scan-g)" />
-                <line x1={0} x2={0} y1={-14} y2={ROWS * 32 - 14} className="ap-scan-line" />
+                <line x1={0} x2={0} y1={-14} y2={ROWS * 32 + 8} className="ap-scan-line" />
+                <rect x={-150} y={ROWS * 32 + 4} width={150} height={24} rx={12} className="ap-scan-pill" />
+                <text x={-75} y={ROWS * 32 + 20} textAnchor="middle" className="ap-scan-t">AI-assisted analysis</text>
               </g>
+              <text className="ap-head" x={(COLS * 26 - 26) / 2} y={-28} textAnchor="middle">Your operational data</text>
             </g>
 
             {/* streams into the shared recommendation */}

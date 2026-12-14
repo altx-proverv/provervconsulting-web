@@ -5,7 +5,7 @@ export const site = {
   calendly: "https://calendly.com/hemal-proverv/audit",
   // Company page URL goes here; the footer link appears once it is set.
   linkedinCompany: "",
-  linkedinFounder: "https://www.linkedin.com/in/hemalify",
+  linkedinFounder: "https://www.linkedin.com/in/hemaldua",
   entity: "ProVerv Consulting OPC Private Limited",
   title: "ProVerv Consulting | AI-powered business operations consulting",
   tagline: "AI-powered business operations consulting for B2B service companies and the public sector",

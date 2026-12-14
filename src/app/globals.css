@@ -2028,3 +2028,11 @@ a {
 .logo { display: block; height: 46px; width: auto; }
 .site-footer .logo { height: 48px; }
 @media (max-width: 600px) { .site-header .logo { height: 34px; } }
+
+/* ---------- Approach labels ---------- */
+.ap-head { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-2); }
+.ap-lens-pill { fill: #fff; stroke: rgba(36, 77, 182, 0.45); stroke-width: 1; }
+.ap-lens-t { font-family: var(--mono); font-size: 11px; fill: var(--blue); }
+.ap-scan-pill { fill: var(--blue); }
+.ap-scan-t { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; fill: #fff; }
+.fd-link { margin-top: 14px; font-size: 15px; font-weight: 500; }
