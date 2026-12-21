@@ -1,40 +1,38 @@
 import Portrait from "@/components/Portrait";
-import { site, founder, team } from "@/content/site";
+import { site, founder } from "@/content/site";
+import SectionHead from "./SectionHead";
 
 export default function FounderSection() {
   return (
-    <section className="section" aria-labelledby="founder-h">
-      <div className="wrap founder">
-        <Portrait photo={founder.photo} initials={founder.initials} name={founder.name} />
-        <div>
-          <p className="quote">
-            &ldquo;Most operating cost isn&apos;t spent on purpose. It accumulates. Our job is to make it visible, then make it smaller.&rdquo;
-          </p>
-          <h2 id="founder-h" className="h3" style={{ marginTop: 32 }}>
-            <a href={site.linkedinFounder} target="_blank" rel="noopener" className="link">
-              {founder.name}
-            </a>
-            , {founder.title}
-          </h2>
-          <p className="body" style={{ marginTop: 8 }}>
-            Hemal has spent about two decades running and improving operations, including roles at Google and Amazon, across
-            vendor strategy, commercial programs and service operations. He founded ProVerv to bring that operating discipline to
-            growing service organizations, at a scope that fits them.
-          </p>
-        </div>
-      </div>
+    <section id="team" className="sx" aria-labelledby="fd-h">
       <div className="wrap">
-        <div className="team">
-          <h3 id="team-h" className="h3">The team</h3>
-          <ul className="team-grid">
-            {team.map((m) => (
-              <li key={m.name}>
-                <Portrait photo={m.photo} initials={m.initials} name={m.name} className="portrait portrait-sm" />
-                <p className="team-name">{m.name}</p>
-                <p className="small">{m.title}</p>
-              </li>
-            ))}
-          </ul>
+        <SectionHead id="fd-h" num="" eyebrow="Leadership" title="Led by an Operator." />
+        <div className="fd">
+          <div className="fd-photo">
+            <Portrait photo={founder.photo} initials={founder.initials} name={founder.name} />
+          </div>
+          <div className="fd-copy">
+            <p className="fd-quote">
+              &ldquo;Most operating cost isn&apos;t spent on purpose. It accumulates. Our job is to make it visible, then make it
+              smaller.&rdquo;
+            </p>
+            <p className="fd-name">
+              <a href={site.linkedinFounder} target="_blank" rel="noopener" className="link">
+                {founder.name}
+              </a>
+              <span>{founder.title}</span>
+            </p>
+            <p className="sx-p">
+              Hemal has spent about two decades running and improving operations at global technology companies, across vendor
+              strategy, commercial programs and service operations. He founded ProVerv to bring that operating discipline to growing
+              service businesses and public sector teams.
+            </p>
+            <p className="fd-link">
+              <a href={site.linkedinFounder} target="_blank" rel="noopener" className="link">
+                Hemal Dua on LinkedIn
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </section>

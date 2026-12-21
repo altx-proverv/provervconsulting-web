@@ -14,7 +14,7 @@ export default async function Image() {
   ]);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#f7f7f4", padding: "72px 80px", color: "#15151b" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#ffffff", padding: "72px 80px", color: "#15151b" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
           <span style={{ fontFamily: "Serif", fontSize: 44 }}>ProVerv</span>
           <span style={{ fontFamily: "Sans", fontSize: 22, color: "#6b6b76" }}>Consulting</span>

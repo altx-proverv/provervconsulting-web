@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Logo from "@/components/Logo";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,12 +27,13 @@ export default function Header() {
       <header className="site-header" data-scrolled={scrolled}>
         <div className="wrap bar">
           <a href="#top" className="wordmark" aria-label="ProVerv Consulting, back to top">
-            ProVerv<span>Consulting</span>
+            <Logo />
           </a>
           <nav className="nav" aria-label="Main">
-            <a href="#method">How we work</a>
-            <a href="#services">Services</a>
-            <a href="#fit">Who we work with</a>
+            <a href="#approach">Approach</a>
+            <a href="#method">Methodology</a>
+            <a href="#services">Consulting areas</a>
+            <a href="#sectors">Who we serve</a>
             <a href="#faq">FAQ</a>
             <a href="#book" className="btn btn-sm">Book a free call</a>
           </nav>
