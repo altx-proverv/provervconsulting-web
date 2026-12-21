@@ -2036,3 +2036,6 @@ a {
 .ap-scan-pill { fill: var(--blue); }
 .ap-scan-t { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; fill: #fff; }
 .fd-link { margin-top: 14px; font-size: 15px; font-weight: 500; }
+.cs-stat-v { font-family: var(--serif); font-size: clamp(40px, 4vw, 56px); line-height: 1; color: var(--blue); }
+.cs-stat .cs-metric-l { margin-top: 10px; }
+.cs-block > p.cs-note { margin-top: 12px; font-size: 14.5px; color: var(--ink-2); }

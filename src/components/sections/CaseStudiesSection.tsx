@@ -21,6 +21,7 @@ export default function CaseStudiesSection() {
       gsap.utils.toArray<HTMLElement>(".cs-num").forEach((el) => {
         const from = Number(el.dataset.from);
         const to = Number(el.dataset.to);
+        const dec = Number(el.dataset.dec || 0);
         const o = { v: from };
         gsap.to(o, {
           v: to,
@@ -28,7 +29,7 @@ export default function CaseStudiesSection() {
           ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 85%", once: true },
           onUpdate: () => {
-            el.textContent = String(Math.round(o.v));
+            el.textContent = o.v.toFixed(dec);
           },
         });
         gsap.fromTo(
@@ -77,9 +78,9 @@ export default function CaseStudiesSection() {
                   {c.metric && (
                     <div className="cs-metric">
                       <p className="cs-big">
-                        <span className="cs-from">{c.metric.from}%</span>
+                        <span className="cs-from">{c.metric.from.toFixed(c.metric.decimals ?? 0)}%</span>
                         <span className="cs-arrow" aria-hidden="true">→</span>
-                        <span className="cs-num" data-from={c.metric.from} data-to={c.metric.to}>
+                        <span className="cs-num" data-from={c.metric.from} data-to={c.metric.to} data-dec={0}>
                           {c.metric.to}
                         </span>
                         <span className="cs-unit">{c.metric.unit}</span>
@@ -88,6 +89,12 @@ export default function CaseStudiesSection() {
                         <span className="cs-bar-fill" />
                       </div>
                       <p className="cs-metric-l">{c.metric.label}</p>
+                    </div>
+                  )}
+                  {c.stat && (
+                    <div className="cs-metric cs-stat">
+                      <p className="cs-stat-v">{c.stat.value}</p>
+                      <p className="cs-metric-l">{c.stat.label}</p>
                     </div>
                   )}
                   <button
@@ -194,16 +201,12 @@ export default function CaseStudiesSection() {
                                 </tbody>
                               </table>
                             </div>
+                            {c.impactNote && <p className="cs-note">{c.impactNote}</p>}
                           </div>
                           <div className="cs-block">
                             <p className="cs-sec">What the client owns now</p>
                             <p>{c.owns}</p>
                           </div>
-                          {c.quote && (
-                            <blockquote className="cs-quote">
-                              <p>{c.quote}</p>
-                            </blockquote>
-                          )}
                         </div>
                       </div>
                     </motion.div>

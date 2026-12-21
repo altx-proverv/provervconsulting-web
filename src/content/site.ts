@@ -317,11 +317,12 @@ export const auditOutline = [
 ];
 
 // Case studies follow the ProVerv case study template: Snapshot, Context, Challenge,
-// Approach, Impact, What the client owns now, optional quote.
-// Replace any [bracketed] text with the real details before launch. Report verified results only.
+// Approach, Impact, What the client owns now. ProVerv does not publish client quotes.
+// Client names are withheld; publication approved by the clients without their names.
 export type CaseStudy = {
   id: string;
-  metric?: { from: number; to: number; unit: string; label: string };
+  metric?: { from: number; to: number; unit: string; label: string; decimals?: number };
+  stat?: { value: string; label: string };
   level: string;
   title: string;
   headline: string;
@@ -331,110 +332,126 @@ export type CaseStudy = {
   baseline: { metric: string; value: string; how: string }[];
   approach: { stage: string; text: string }[];
   impact: { metric: string; before: string; after: string; change: string; period: string; status: string }[];
+  impactNote?: string;
   owns: string;
-  quote?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     id: "service-desk",
-    metric: { from: 87, to: 98, unit: "%", label: "Service desk throughput" },
+    metric: { from: 86.7, to: 98, unit: "%", label: "Throughput, within 60 days", decimals: 1 },
     level: "One problem",
-    title: "Throughput restored for an IT service desk BPO",
-    headline: "Throughput rose from 87% to 98%, removing about $200,000 a month in contract penalties.",
+    title: "Service desk throughput raised from 86.7% to 98% in 60 days",
+    headline:
+      "A 24x7 IT service desk for a US bank, losing money to penalties on its monthly billing, moved back within its global delivery framework.",
     snapshot: [
-      { label: "Client type", value: "IT service desk BPO [size band, delivery model]" },
+      { label: "Client type", value: "BPO running 24x7 IT service desk operations for a US-based bank" },
+      { label: "Scale", value: "300+ agents across shifts; calls, chats, email, ticketing and incident management" },
       { label: "Function", value: "Service Delivery Operations" },
       { label: "Engagement level", value: "One problem" },
-      { label: "Stages delivered", value: "[Audit / Diagnose / Design / Advise]" },
-      { label: "Duration", value: "[Weeks or months]" },
-      { label: "ProVerv team", value: "[Who worked on it]" },
+      { label: "Stages delivered", value: "Audit, Diagnose, Design" },
+      { label: "Duration", value: "60 days to result" },
     ],
-    context: "An IT service desk BPO delivering support under contracted service levels. [Add scale: seats, ticket volume, number of client contracts.]",
+    context:
+      "An India-based BPO delivering round-the-clock IT service desk support to a US bank, with more than 300 agents handling about 6,000 calls alongside chats, email, ticketing and incident management.",
     challenge:
-      "Throughput stood at 87%, below the level the contract required. The shortfall exposed the provider to penalties of about $200,000 a month. [Add the root cause in the client's words.]",
+      "Throughput stood at 86.7% against a global delivery framework of 97% to 98.5%, and the shortfall brought penalties that cut directly into monthly billing. There were no SOPs, handling times were high, shrinkage was high, cross-skilling was under-used, and knowledge gaps, work avoidance and discipline issues went unchecked.",
     baseline: [
-      { metric: "Throughput", value: "87%", how: "[Source and period]" },
-      { metric: "Penalty exposure", value: "About $200,000 a month", how: "[Contract SLA terms]" },
+      { metric: "Throughput", value: "86.7%", how: "Against a 97% to 98.5% global delivery framework" },
+      { metric: "Contract penalties", value: "Applied to monthly billing", how: "Client billing" },
+      { metric: "Standard operating procedures", value: "None", how: "Audit" },
+      { metric: "Average handling time and shrinkage", value: "High", how: "Queue and workforce reports" },
     ],
     approach: [
-      { stage: "Audit", text: "[What was mapped: ticket flow, routing, shift patterns, quality checks]" },
-      { stage: "Diagnose", text: "[Root causes found and how they were prioritised]" },
-      { stage: "Design", text: "[What changed]" },
-      { stage: "Advise", text: "[How the client team was supported through rollout]" },
-      { stage: "Client team's role", text: "[Who implemented]" },
+      { stage: "Audit", text: "Reviewed queue, staffing and performance data across every channel and found the gaps behind the shortfall." },
+      { stage: "Diagnose", text: "Traced the throughput loss to how agent availability was set on the queues and how performance was reviewed, ranked and rewarded." },
+      { stage: "Design", text: "Reset agent availability on the queues, rebuilt the performance review and stack-ranking logic around capacity and shift planning, and introduced a performance-based incentive plan." },
+      { stage: "Where AI helped", text: "Found reporting gaps, automated the reports, and built the performance management and stack-ranking logic." },
+      { stage: "Client team's role", text: "The client's team rolled out every change." },
     ],
     impact: [
-      { metric: "Throughput", before: "87%", after: "98%", change: "+11 points", period: "[Period]", status: "[Verified]" },
-      { metric: "Penalties avoided", before: "About $200,000 a month", after: "$0 [confirm]", change: "About $2.4 million a year, annualised", period: "[Period]", status: "[Verified]" },
+      { metric: "Throughput", before: "86.7%", after: "98%", change: "+11.3 points", period: "60 days", status: "Verified" },
+      { metric: "Delivery framework (97% to 98.5%)", before: "Below", after: "Within", change: "Back within framework", period: "60 days", status: "Verified" },
     ],
-    owns: "[The process or scorecard the client team runs today.]",
+    impactNote: "Handle time, SLA compliance, response and call quality, and incident management reporting also improved.",
+    owns: "The client's team runs the queue availability rules, the performance review and stack-ranking model, the incentive plan and the automated reports.",
   },
   {
     id: "procurement",
+    stat: { value: "₹2 crore", label: "Losses identified in procurement" },
     level: "One function",
-    title: "Procurement operations for a fleet technology company",
-    headline: "Purchasing, supplier and approval workflows optimized for an IoT fleet solutions provider. [Add the headline result.]",
+    title: "₹2 crore in hidden losses found in a fleet IoT company's procurement",
+    headline:
+      "A seven-month engagement rebuilt procurement for a ₹67 crore fleet technology company, from sourcing and approvals to returns and reporting.",
     snapshot: [
-      { label: "Client type", value: "Hybrid software development company serving fleet management [size band]" },
+      { label: "Client type", value: "Hybrid software company in fleet management IoT; ₹67 crore turnover, 500+ people" },
+      { label: "Scale", value: "About ₹50 lakh a month of IoT device procurement" },
       { label: "Function", value: "Procurement Operations" },
       { label: "Engagement level", value: "One function" },
-      { label: "Stages delivered", value: "[Audit / Diagnose / Design / Advise]" },
-      { label: "Duration", value: "[Weeks or months]" },
-      { label: "ProVerv team", value: "[Who worked on it]" },
+      { label: "Stages delivered", value: "Audit, Diagnose, Design, Advise (advisory retainer)" },
+      { label: "Duration", value: "7 months" },
     ],
     context:
-      "The company builds and supports IoT fleet solutions, including CCTV, ADAS, DMS and GPS, for sensitive operations such as banking cash vans and transporters. [Add scale: device volume, supplier count, monthly spend.]",
-    challenge: "[The procurement problem and what it cost: for example, slow approvals delaying deployments, supplier sprawl, or poor spend visibility.]",
+      "The company supplies and supports fleet IoT devices, including CCTV, ADAS, DMS and GPS, for sensitive operations such as banking cash vans and transporters, buying about ₹50 lakh of devices a month.",
+    challenge:
+      "Procurement had no spend visibility, slow approvals, no timely reconciliation and no reverse logistics. Weak contracts and a near-monopoly supplier left warranties unclaimed, while weak device testing, no inventory planning and a broken ERP caused returns, delayed deployments and customer escalations.",
     baseline: [
-      { metric: "[e.g. Purchase approval cycle time]", value: "[Value]", how: "[Source and period]" },
-      { metric: "[e.g. Active suppliers per category]", value: "[Value]", how: "[Source and period]" },
-      { metric: "[e.g. Spend under contract]", value: "[Value]", how: "[Source and period]" },
+      { metric: "Spend visibility", value: "None", how: "Audit" },
+      { metric: "Reverse logistics and warranty claims", value: "Not in place", how: "Audit" },
+      { metric: "Sourcing", value: "Single dominant supplier, weak contracts, no RFx process", how: "Audit" },
+      { metric: "Inventory planning and minimum order quantities", value: "None", how: "Audit" },
+      { metric: "ERP and reconciliation", value: "Broken; stock and accounts not tallying", how: "Audit" },
     ],
     approach: [
-      { stage: "Audit", text: "[Requisition-to-payment workflow, vendor onboarding, recurring spend]" },
-      { stage: "Diagnose", text: "[Root causes and priorities]" },
-      { stage: "Design", text: "[For example: approval matrix, vendor intake SOP, spend-visibility governance]" },
-      { stage: "Advise", text: "[Support during rollout]" },
-      { stage: "Client team's role", text: "[Who implemented]" },
+      { stage: "Audit", text: "Mapped the value stream from sourcing to deployment and returns, and found the blockers, repeated steps, overlaps and communication gaps." },
+      { stage: "Diagnose", text: "Quantified ₹2 crore in losses from missing reverse logistics and unclaimed supplier warranties." },
+      { stage: "Design", text: "Wrote SOPs, an RFx process and an operating workflow with named owners, specified an automated ERP and a real-time management dashboard, and recommended a new procurement hire." },
+      { stage: "Advise", text: "Stayed on a seven-month advisory retainer while the internal systems were rebuilt." },
+      { stage: "Client team's role", text: "The client's team, with ProVerv advising, built the automated ERP, ran the RFx process and launched the dashboard." },
     ],
     impact: [
-      { metric: "[Metric]", before: "[Value]", after: "[Value]", change: "[Change]", period: "[Period]", status: "[Verified]" },
-      { metric: "[Cost or time metric]", before: "[Value]", after: "[Value]", change: "[Change]", period: "[Period]", status: "[Verified]" },
+      { metric: "Losses identified", before: "Not visible", after: "₹2 crore", change: "Reverse logistics and warranty claims put in place", period: "7 months", status: "Verified" },
+      { metric: "Spend visibility", before: "None", after: "Real-time management dashboard", change: "In place", period: "7 months", status: "Verified" },
+      { metric: "Sourcing", before: "No RFx process", after: "Structured RFx process", change: "In place", period: "7 months", status: "Verified" },
+      { metric: "Process ownership", before: "Unassigned", after: "Owners named in the SOPs", change: "In place", period: "7 months", status: "Verified" },
     ],
-    owns: "[The procurement process and controls the client team runs today.]",
+    owns: "The client's team runs procurement on the new SOPs, RFx process, automated ERP and dashboard, with a named owner for each step.",
   },
   {
     id: "startups",
+    stat: { value: "45 days", label: "From idea to soft launch" },
     level: "Whole operation",
-    title: "Zero-to-one operations for startup launches",
-    headline: "MVPs launched with governance, reporting dashboards and customer onboarding in place. [Add the headline result.]",
+    title: "Service startups taken from idea to soft launch in 45 days",
+    headline:
+      "Founders in consulting, marketing, real estate and events launched in 45 days, each with a 90-day go-to-market roadmap.",
     snapshot: [
-      { label: "Client type", value: "Early-stage startups in healthcare, skincare and image consulting [how many]" },
-      { label: "Function", value: "Operations setup across functions" },
+      { label: "Client type", value: "Early-stage service startups: image consulting, digital marketing, skincare consulting, real estate consulting, event management" },
+      { label: "Function", value: "Business launch and go-to-market" },
       { label: "Engagement level", value: "Whole operation" },
-      { label: "Stages delivered", value: "[Audit / Diagnose / Design / Advise]" },
-      { label: "Duration", value: "[Weeks or months, per launch]" },
-      { label: "ProVerv team", value: "[Who worked on it]" },
+      { label: "Stages delivered", value: "Phase 1: soft launch. Phase 2: go-to-market roadmap" },
+      { label: "Model", value: "Done-with-you consulting with coaching and on-demand mentoring" },
+      { label: "Duration", value: "45-day launch, then a 90-day roadmap" },
     ],
-    context: "Founders preparing to launch a minimum viable product and reach market fit. [Add the stage, team size and launch timeline.]",
+    context: "First-time founders setting up service businesses, each starting from an idea and nothing else.",
     challenge:
-      "The founders had no operations to support a launch. [Add what was missing at the start, such as no onboarding process, no reporting, or unclear ownership, and what that risked.]",
+      "None of the founders had an offer, an operating setup or a launch plan, and they needed to reach the market quickly without building the wrong things first.",
     baseline: [
-      { metric: "[e.g. Time from sign-up to onboarded customer]", value: "[Value or no process]", how: "[Source]" },
-      { metric: "[e.g. Reporting in place]", value: "[None / manual]", how: "[Source]" },
+      { metric: "Business in place", value: "Idea only", how: "Founder intake" },
+      { metric: "Offer, operations and launch plan", value: "None", how: "Founder intake" },
     ],
     approach: [
-      { stage: "Audit", text: "[What existed and what was missing]" },
-      { stage: "Design", text: "Operational governance, reporting dashboards and a customer onboarding process for each launch" },
-      { stage: "Advise", text: "[How the founders were supported through launch]" },
-      { stage: "Client team's role", text: "[Who ran it]" },
+      { stage: "Phase 1: launch", text: "Ran each founder through the altX 45-day plan: Clarity, Market, Offer, Operating, AI Execution and Soft Launch." },
+      { stage: "Phase 2: go to market", text: "Built a 90-day go-to-market roadmap for each business." },
+      { stage: "Support", text: "Combined consulting with coaching and on-demand mentoring, then handed over." },
+      { stage: "Client team's role", text: "Each founder built and launched their own business." },
     ],
     impact: [
-      { metric: "MVP launched", before: "Not launched", after: "Launched with governance, dashboards and onboarding in place", change: "n/a", period: "[Launch date]", status: "Verified" },
-      { metric: "[e.g. Onboarding time or first-customer count]", before: "[Value]", after: "[Value]", change: "[Change]", period: "[Period]", status: "[Verified]" },
+      { metric: "Launch", before: "Idea only", after: "Soft launched", change: "45 days", period: "Phase 1", status: "Verified" },
+      { metric: "Go-to-market plan", before: "None", after: "90-day roadmap", change: "Delivered", period: "Phase 2", status: "Verified" },
+      { metric: "Launch scope delivered", before: "n/a", after: "100%", change: "Every startup", period: "Phases 1 and 2", status: "Verified" },
     ],
-    owns: "[The governance and reporting rhythm the founders run today.]",
+    impactNote: "Client revenue after launch was outside the scope of the engagement.",
+    owns: "Each founder runs their business on their own launch plan and 90-day go-to-market roadmap.",
   },
 ];
 
