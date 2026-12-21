@@ -12,7 +12,7 @@ export default function FaqSection() {
     <section id="faq" className="sx is-wash" aria-labelledby="fq-h">
       <div className="wrap fq">
         <div className="fq-side">
-          <SectionHead id="fq-h" num="09" eyebrow="Questions" title="What leaders ask before they start." />
+          <SectionHead id="fq-h" num="09" eyebrow="Questions" title="Questions, answered." />
           <div className="fq-cta">
             <p className="sx-p">Still deciding? A short call will tell you whether an Audit makes sense.</p>
             <BookButton label="Book a Free Discovery Call" className="btn" />
@@ -25,7 +25,7 @@ export default function FaqSection() {
               <div key={f.q} className={`fq-item${on ? " is-open" : ""}`}>
                 <h3>
                   <button type="button" aria-expanded={on} aria-controls={`fq-a-${i}`} id={`fq-q-${i}`} onClick={() => setOpen(on ? null : i)}>
-                    <span className="fq-n">0{i + 1}</span>
+                    <span className="fq-n">{String(i + 1).padStart(2, "0")}</span>
                     <span className="fq-q">{f.q}</span>
                     <span className="fq-plus" aria-hidden="true" />
                   </button>
