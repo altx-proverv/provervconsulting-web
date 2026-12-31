@@ -26,7 +26,19 @@ export default function Header() {
       </a>
       <header className="site-header" data-scrolled={scrolled}>
         <div className="wrap bar">
-          <a href="#top" className="wordmark" aria-label="ProVerv Consulting, back to top">
+          <a
+            href="/"
+            className="wordmark"
+            aria-label="ProVerv Consulting, back to top"
+            onClick={(e) => {
+              // Scroll to the top in place and keep the address clean (no "#top").
+              e.preventDefault();
+              const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number) => void } }).__lenis;
+              if (lenis) lenis.scrollTo(0);
+              else window.scrollTo({ top: 0, behavior: "smooth" });
+              if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+            }}
+          >
             <Logo />
           </a>
           <nav className="nav" aria-label="Main">
