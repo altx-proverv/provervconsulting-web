@@ -103,7 +103,7 @@ export default function ProcurementAudit() {
         </section>
 
         {/* Expenditure categories */}
-        <section className="sx is-wash" id="categories" aria-labelledby="pa-cat-h">
+        <section className="sx" id="categories" aria-labelledby="pa-cat-h">
           <div className="wrap">
             <div className="sx-head is-split">
               <div className="sx-head-main">
@@ -192,7 +192,7 @@ export default function ProcurementAudit() {
         </section>
 
         {/* Deliverables */}
-        <section className="sx is-wash" id="deliverables" aria-labelledby="pa-dl-h">
+        <section className="sx" id="deliverables" aria-labelledby="pa-dl-h">
           <div className="wrap pa-deliver">
             <div>
               <Eyebrow>{deliverables.eyebrow}</Eyebrow>
@@ -225,10 +225,10 @@ export default function ProcurementAudit() {
         </section>
 
         {/* Confidentiality */}
-        <section className="sx" id="confidentiality" aria-labelledby="pa-tr-h">
+        <section className="sx is-deep pa-trust-deep" id="confidentiality" aria-labelledby="pa-tr-h">
           <div className="wrap pa-trust">
             <div>
-              <Eyebrow>{trust.eyebrow}</Eyebrow>
+              <Eyebrow light>{trust.eyebrow}</Eyebrow>
               <h2 id="pa-tr-h" className="sx-title pa-title">
                 {trust.titleLines.map((l) => (
                   <span key={l} className="pa-line">{l} </span>
@@ -255,7 +255,7 @@ export default function ProcurementAudit() {
         </section>
 
         {/* FAQ */}
-        <section className="sx is-wash" id="faq" aria-labelledby="pa-fq-h">
+        <section className="sx" id="faq" aria-labelledby="pa-fq-h">
           <div className="wrap fq">
             <div className="fq-side">
               <Eyebrow>{faq.eyebrow}</Eyebrow>

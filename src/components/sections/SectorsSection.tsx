@@ -169,7 +169,7 @@ function Globe() {
 
 export default function SectorsSection() {
   return (
-    <section id="sectors" className="sx is-wash" aria-labelledby="se-h">
+    <section id="sectors" className="sx" aria-labelledby="se-h">
       <div className="wrap se">
         <div className="se-copy">
           <SectionHead

@@ -69,7 +69,7 @@ export default function MethodSection() {
   const s = journey[step];
 
   return (
-    <section id="method" ref={root} className="sx is-wash mt" aria-labelledby="mt-h">
+    <section id="method" ref={root} className="sx is-deep mt" aria-labelledby="mt-h">
       <div ref={pin} className="mt-pin">
         <div className="wrap">
           <SectionHead

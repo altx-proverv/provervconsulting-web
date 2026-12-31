@@ -43,7 +43,7 @@ export default function CaseStudiesSection() {
   );
 
   return (
-    <section id="case-studies" ref={root} className="sx is-wash" aria-labelledby="cs-h">
+    <section id="case-studies" ref={root} className="sx is-deep" aria-labelledby="cs-h">
       <div className="wrap">
         <SectionHead
           split

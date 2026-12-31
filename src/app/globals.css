@@ -11,7 +11,9 @@
 /* ProVerv Brand Kit v2.0 */
 :root {
   --canvas: #ffffff;
-  --wash: #f7f7f4;
+  --wash: #f2f4f8;
+  --midnight: #0b1a3a;
+  --midnight-2: #13254d;
   --paper: #ffffff;
   --ink: #15151b;
   --ink-2: #4a4a55;
@@ -1019,7 +1021,7 @@ a {
   inset: 0;
   background:
     radial-gradient(60% 70% at 72% 45%, rgba(36, 77, 182, 0.08), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, var(--wash) 100%);
+    #ffffff;
   pointer-events: none;
 }
 .eh-grid {
@@ -2041,3 +2043,24 @@ a {
 .cs-stat-v { font-family: var(--serif); font-size: clamp(40px, 4vw, 56px); line-height: 1; color: var(--blue); }
 .cs-stat .cs-metric-l { margin-top: 10px; }
 .cs-block > p.cs-note { margin-top: 12px; font-size: 14.5px; color: var(--ink-2); }
+
+
+/* ---------- Background system (Jan 2027): white + midnight bands, no warm off-white ----------
+   Light sections are pure white, separated by hairlines. Two signature sections sit on midnight,
+   a deep navy taken from the brand blue. White cards inside them keep their dark text. */
+.sx + .sx:not(.is-deep) { border-top: 1px solid var(--rule); }
+.sx.is-deep + .sx { border-top: 0; }
+.sx.is-deep { background: var(--midnight); color: #fff; }
+.sx.is-deep .sx-head .sx-title, .sx.is-deep > .wrap > div > .sx-title { color: #fff; }
+.sx.is-deep .sx-head .sx-lede { color: rgba(255, 255, 255, 0.74); }
+.sx.is-deep .sx-head .sx-eyebrow { color: #a9c0ff; }
+.sx.is-deep .sx-head .sx-eyebrow span { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+/* Methodology on midnight */
+.mt.is-deep .mt-track { stroke: rgba(255, 255, 255, 0.14); }
+.mt.is-deep .mt-labels button { color: rgba(255, 255, 255, 0.55); }
+.mt.is-deep .mt-labels li.is-on button, .mt.is-deep .mt-labels li.is-done button { color: #fff; }
+.mt.is-deep .mt-labels li.is-on .mt-n { color: #a9c0ff; }
+.mt.is-deep .mt-detail-in > div:first-child .sx-k { color: #a9c0ff; }
+.mt.is-deep .mt-detail-in > div:first-child .mt-title { color: #fff; }
+.mt.is-deep .mt-detail-in > div:first-child .sx-p { color: rgba(255, 255, 255, 0.74); }

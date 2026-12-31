@@ -64,7 +64,7 @@ export default function ApproachSection() {
   );
 
   return (
-    <section id="approach" ref={root} className="sx is-wash" aria-labelledby="ap-h">
+    <section id="approach" ref={root} className="sx" aria-labelledby="ap-h">
       <div className="wrap">
         <SectionHead
           id="ap-h"

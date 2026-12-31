@@ -58,7 +58,7 @@
 .pa-cat-grid p { font-size: 14.5px; }
 
 /* Savings (dark band in brand ink) */
-.pa-savings { background: var(--ink); color: #fff; padding-block: clamp(72px, 8.5vw, 124px); }
+.pa-savings { background: var(--midnight); color: #fff; padding-block: clamp(72px, 8.5vw, 124px); }
 .pa-savings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 80px); align-items: center; }
 .pa-savings .sx-title { color: #fff; }
 .pa-savings-text { margin: 22px 0 32px; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, 0.78); max-width: 46ch; }
@@ -79,7 +79,7 @@
 .pa-method h3 { margin-top: 8px !important; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; color: var(--ink); }
 
 /* AI panel */
-.pa-ai { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; padding: clamp(28px, 4vw, 52px); background: var(--wash); border: 1px solid var(--rule); border-radius: 4px; }
+.pa-ai { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; padding: clamp(28px, 4vw, 52px); background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
 .pa-ai-title { font-size: clamp(32px, 3.4vw, 48px); }
 .pa-ai-lead { margin-top: 20px; font-size: 18px; font-weight: 600; color: var(--ink); }
 .pa-ai-note { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
@@ -97,7 +97,7 @@
 
 /* Deliverables */
 .pa-deliver { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(36px, 6vw, 80px); align-items: start; }
-.pa-deliver-card { margin-top: 32px; padding: 28px; background: var(--ink); color: #fff; border-radius: 3px; }
+.pa-deliver-card { margin-top: 32px; padding: 28px; background: var(--midnight); color: #fff; border-radius: 3px; }
 .pa-deliver-card p { font-size: 15px; color: rgba(255, 255, 255, 0.72); }
 .pa-deliver-card strong { display: grid; margin-top: 18px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.3; }
 .pa-deliver-list { border-top: 1px solid var(--rule-strong); }
@@ -157,3 +157,15 @@
 @media (prefers-reduced-motion: reduce) {
   .pa-cat-grid li { transition: none; }
 }
+
+/* Confidentiality on midnight */
+.pa-trust-deep .sx-title { color: #fff; }
+.pa-trust-deep .lede { color: rgba(255, 255, 255, 0.74); }
+.pa-trust-deep .pa-nda { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); color: #a9c0ff; }
+.pa-trust-deep .pa-nda strong { color: #fff; }
+.pa-trust-deep .pa-nda p { color: rgba(255, 255, 255, 0.72); }
+.pa-trust-deep .pa-trust-list { border-top-color: rgba(255, 255, 255, 0.3); }
+.pa-trust-deep .pa-trust-list li { border-bottom-color: rgba(255, 255, 255, 0.14); }
+.pa-trust-deep .pa-trust-list h3 { color: #fff; }
+.pa-trust-deep .pa-trust-list p { color: rgba(255, 255, 255, 0.72); }
+.pa-trust-deep .sx-eyebrow.is-light { color: #a9c0ff; }
