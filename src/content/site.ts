@@ -529,6 +529,7 @@ export type Capability = {
   assesses: string;
   audits: string;
   delivers: string;
+  landing?: { href: string; label: string };
 };
 
 export const capabilities: Capability[] = [
@@ -549,6 +550,7 @@ export const capabilities: Capability[] = [
     assesses: "Maverick spend, fragmented vendor/SaaS renewals, slow approvals, low cost visibility.",
     audits: "Requisition workflows, vendor onboarding, recurring spend & renewal calendars.",
     delivers: "Tiered approval matrix, vendor intake SOPs & spend-visibility governance.",
+    landing: { href: "/procurement-audit", label: "See the 14-day Procurement Spend & Savings Audit" },
   },
   {
     id: "customer-success",

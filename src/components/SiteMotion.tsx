@@ -25,6 +25,12 @@ const STAGGER_GROUPS = [
   "main .bk-flow li",
   "main .mt-all > li",
   "main .mt-terms",
+  "main .pa-problem-list li",
+  "main .pa-cat-grid li",
+  "main .pa-method li",
+  "main .pa-deliver-list li",
+  "main .pa-trust-list li",
+  "main .pa-example",
 ];
 
 export default function SiteMotion() {

@@ -14,13 +14,14 @@ function withCampaignTags(base: string) {
   return url.toString();
 }
 
-export default function BookButton({ label = "Book a free discovery call", className = "btn" }: { label?: string; className?: string }) {
+export default function BookButton({ label = "Book a free discovery call", className = "btn", tabIndex }: { label?: string; className?: string; tabIndex?: number }) {
   return (
     <a
       href={site.calendly}
       className={className}
       target="_blank"
       rel="noopener"
+      tabIndex={tabIndex}
       onClick={(e) => {
         e.currentTarget.href = withCampaignTags(site.calendly);
       }}
