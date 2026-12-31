@@ -143,6 +143,11 @@ export default function ServicesSection() {
                 <a href="#book" className="link sv-cta">
                   Discuss {c.name}
                 </a>
+                {c.landing && (
+                  <a href={c.landing.href} className="link sv-cta sv-landing">
+                    {c.landing.label}
+                  </a>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
